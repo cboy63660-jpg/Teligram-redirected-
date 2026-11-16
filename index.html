@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 1 second baad web fallback par bhejne ke liye (taaki screen blank na atke) -->
+    <meta http-equiv="refresh" content="1; url=https://t.me/+hX6VtCvepsljYWU1">
+    <title>Opening Telegram...</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0B1120;
+            color: #F8FAFC;
+        }
+        .tg-loader {
+            border: 3px solid rgba(36, 161, 222, 0.2);
+            border-top-color: #24A1DE;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+
+    <script>
+        // Aapka Telegram Group Link aur Direct App Deep Link
+        const TELEGRAM_GROUP_LINK = "https://t.me/+hX6VtCvepsljYWU1";
+        const TELEGRAM_APP_DEEP_LINK = "tg://join?invite=hX6VtCvepsljYWU1";
+
+        function triggerInstantRedirect() {
+            // Pehle UI render hone dein, phir 300ms baad app kholne ki koshish karein
+            setTimeout(() => {
+                try {
+                    window.location.href = TELEGRAM_APP_DEEP_LINK;
+                } catch (e) {}
+            }, 300);
+
+            // Agar app installed nahi hai (blank screen rokne ke liye), 900ms baad browser link par bhej dein
+            setTimeout(() => {
+                if (!document.hidden) {
+                    window.location.replace(TELEGRAM_GROUP_LINK);
+                }
+            }, 900);
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-5 text-center select-none">
+
+    <!-- Clean Minimal Redirect Card -->
+    <div class="max-w-sm w-full bg-slate-900/90 border border-slate-800 rounded-3xl p-8 shadow-2xl">
+        
+        <!-- Telegram Icon + Spinner -->
+        <div class="relative w-16 h-16 mx-auto mb-5 flex items-center justify-center">
+            <div class="tg-loader absolute inset-0 m-auto"></div>
+            <i class="fa-brands fa-telegram text-3xl text-[#24A1DE]"></i>
+        </div>
+
+        <h1 class="text-lg font-bold text-white mb-1.5">
+            Opening Telegram...
+        </h1>
+        <p class="text-xs text-slate-400 mb-6">
+            Aapko seedha Telegram group par bheja ja raha hai.
+        </p>
+
+        <!-- Direct Button (Manual click ya in-app browser fallback ke liye) -->
+        <a id="manualJoinBtn" 
+           href="https://t.me/+hX6VtCvepsljYWU1" 
+           target="_blank"
+           rel="noopener noreferrer"
+           class="w-full py-3.5 px-5 rounded-2xl bg-[#24A1DE] hover:bg-[#1E8EC4] active:scale-95 transition text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#24A1DE]/25">
+            <i class="fa-brands fa-telegram text-lg"></i>
+            <span>Join Telegram Group</span>
+        </a>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const btn = document.getElementById('manualJoinBtn');
+            btn.href = TELEGRAM_GROUP_LINK;
+
+            // UI dikhne ke baad smart redirect chalayein
+            triggerInstantRedirect();
+        };
+    </script>
+</body>
+</html>
