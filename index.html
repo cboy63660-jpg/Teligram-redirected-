@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>NORDIC THREADS — Clothing & Winter Collection</title>
+  <title>NORDIC THREADS — Winter Priority &amp; Everyday Clothing Store</title>
 
   <!-- Google Fonts: Inter & Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,14 +40,14 @@
   </script>
 
   <style>
-    /* Prevent horizontal overflow across mobile and desktop viewports */
+    /* Prevent horizontal scroll on mobile and desktop */
     html, body {
       max-width: 100%;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Smooth touch scrolling inside drawers and modals */
+    /* Smooth touch scrolling in drawers and modals */
     .modal-scroll {
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
@@ -65,58 +65,50 @@
 </head>
 <body class="bg-stoneBg text-charcoal font-sans antialiased selection:bg-charcoal selection:text-stoneBg">
 
-  <!-- ===================================================================== -->
-  <!-- TOP ANNOUNCEMENT BAR                                                  -->
-  <!-- ===================================================================== -->
+  <!-- Top Announcement Bar -->
   <div class="bg-charcoal text-stoneBg text-[11px] sm:text-xs py-2 px-3 text-center font-medium tracking-wide">
-    ❄️ Winter Priority Drop + Everyday Essentials (Shirts, T-Shirts &amp; Pants) • Code <span class="underline">WINTER10</span> for 10% Off • Free Shipping ₹599+
+    ❄️ Winter Priority Drop + Daily Staples (Shirts, T-Shirts, Pants, Shoes &amp; Ethnic Wear) • Code <span class="underline">WINTER10</span> for 10% Off • Free Shipping ₹599+
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MOBILE-FIRST STICKY NAVIGATION HEADER                                 -->
-  <!-- ===================================================================== -->
+  <!-- Sticky Navigation Header -->
   <header class="sticky top-0 z-30 bg-stoneBg/95 backdrop-blur-md border-b border-stone-200/80">
     <div class="max-w-7xl mx-auto px-2.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-2.5">
-      <!-- Brand Mark & Name -->
-      <a href="#" onclick="resetFilters()" class="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink">
+      <!-- Brand Logo & Title -->
+      <a href="#catalogSection" onclick="resetFilters()" class="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink">
         <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-charcoal text-stoneBg flex items-center justify-center font-serif font-bold text-sm sm:text-base shrink-0">N</span>
-        <span class="font-serif font-bold text-[11px] xs:text-xs sm:text-xl tracking-tight text-charcoal truncate">NORDIC THREADS</span>
+        <span class="font-serif font-bold text-xs sm:text-xl tracking-tight text-charcoal truncate">NORDIC THREADS</span>
       </a>
 
       <!-- Desktop Search Input -->
       <div class="hidden md:flex items-center flex-1 max-w-md mx-4 relative">
         <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5"></i>
         <input id="desktopSearchInput" type="text" oninput="handleSearch(this.value)"
-               placeholder="Search jackets, hoodies, shirts, t-shirts, pants..."
+               placeholder="Search winter wear, shirts, t-shirts, pants, shoes, ethnic..."
                class="w-full pl-10 pr-4 py-2 rounded-2xl bg-warmSand/80 border border-stone-200 text-xs focus:outline-none focus:border-charcoal" />
       </div>
 
-      <!-- Right Action Controls (Admin, Sign In / Account, Wishlist, Cart) -->
+      <!-- Right Action Buttons: Admin, Auth/Account, Wishlist, Cart -->
       <div class="flex items-center gap-1 sm:gap-2 shrink-0">
-        <!-- Owner Admin Button -->
-        <button onclick="openAdminModal()" aria-label="Owner Admin Panel"
+        <button type="button" onclick="openAdminModal()" aria-label="Owner Admin Panel"
                 class="px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-warmSand hover:bg-stone-200 text-charcoal text-[11px] sm:text-xs font-semibold flex items-center gap-1 transition">
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-terracotta shrink-0"></i>
           <span class="hidden sm:inline">Owner Admin</span>
           <span class="sm:hidden">Admin</span>
         </button>
 
-        <!-- Sign In / Account Button -->
-        <button onclick="handleAccountClick()" aria-label="Account"
+        <button type="button" onclick="handleAccountClick()" aria-label="Account"
                 class="px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white border border-stone-200 hover:border-charcoal text-[11px] sm:text-xs font-semibold flex items-center gap-1 transition">
           <i data-lucide="user" class="w-3.5 h-3.5 shrink-0"></i>
-          <span id="headerUserName" class="max-w-[52px] sm:max-w-[110px] truncate">Sign In</span>
+          <span id="headerUserName" class="max-w-[56px] sm:max-w-[115px] truncate">Sign In</span>
         </button>
 
-        <!-- Wishlist Button with Badge -->
-        <button onclick="openWishlistModal()" aria-label="Wishlist"
+        <button type="button" onclick="openWishlistModal()" aria-label="Wishlist"
                 class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white border border-stone-200 hover:border-charcoal flex items-center justify-center transition shrink-0">
           <i data-lucide="heart" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
           <span id="wishlistBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[16px] h-[16px] px-1 rounded-full bg-terracotta text-white text-[10px] font-bold flex items-center justify-center">0</span>
         </button>
 
-        <!-- Cart Drawer Button with Badge -->
-        <button onclick="toggleCartDrawer(true)" aria-label="Shopping Bag"
+        <button type="button" onclick="toggleCartDrawer(true)" aria-label="Shopping Bag"
                 class="relative px-2 sm:px-3.5 h-8 sm:h-9 rounded-xl bg-charcoal text-stoneBg hover:bg-espresso flex items-center gap-1 text-[11px] sm:text-xs font-semibold transition shrink-0">
           <i data-lucide="shopping-bag" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
           <span id="cartBadge" class="font-bold">0</span>
@@ -124,57 +116,52 @@
       </div>
     </div>
 
-    <!-- Mobile Search Bar -->
+    <!-- Mobile Search Input -->
     <div class="md:hidden px-2.5 pb-2.5">
       <div class="relative">
         <i data-lucide="search" class="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
         <input id="mobileSearchInput" type="text" oninput="handleSearch(this.value)"
-               placeholder="Search jackets, hoodies, shirts, t-shirts, pants..."
+               placeholder="Search winter wear, shirts, t-shirts, pants, shoes..."
                class="w-full pl-9 pr-3 py-2 rounded-xl bg-warmSand/90 border border-stone-200 text-xs focus:outline-none focus:border-charcoal" />
       </div>
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- HERO SECTION                                                          -->
-  <!-- ===================================================================== -->
+  <!-- Hero Banner -->
   <section class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
     <div class="rounded-3xl bg-gradient-to-br from-charcoal via-espresso to-stone-800 text-stoneBg p-5 sm:p-10 relative overflow-hidden">
       <div class="max-w-2xl space-y-3 sm:space-y-4 relative z-10">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-semibold tracking-wide">
-          <span>❄️</span> WINTER PRIORITY + FULL CLOTHING WARDROBE
+          <span>❄️</span> WINTER WEAR PRIORITY + COMPLETE WARDROBE
         </span>
         <h1 class="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight">
-          Winter Warmth First, Everyday Staples Always.
+          Winter Warmth First, Everyday Style Always.
         </h1>
         <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
-          Winter Jackets, Hoodies, Sweaters, and Thermals prioritized first for the cold season — plus crisp Shirts, T-Shirts, Pants, Ethnic Wear, and Shoes for complete daily styling.
+          Winter Wear prioritized first for cold weather alongside Shirts, T-Shirts, Pants, Shoes, and Ethnic Wear. Free shipping at ₹599+ and 10% off with code <strong class="text-white">WINTER10</strong>.
         </p>
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
           <a href="#catalogSection" class="px-5 py-3 rounded-2xl bg-stoneBg text-charcoal text-xs sm:text-sm font-semibold hover:bg-white transition">
-            Explore Clothing Catalog
+            Shop Catalog
           </a>
-          <button id="heroAuthActionBtn" onclick="handleHeroAuthClick()"
+          <button type="button" id="heroAuthActionBtn" onclick="handleHeroAuthClick()"
                   class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-stoneBg border border-white/20 text-xs sm:text-sm font-medium transition">
-            Sign In / Track Orders
+            Sign In / My Orders
           </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- CATALOG FILTER PILLS, SORT & PRODUCT GRID                             -->
-  <!-- ===================================================================== -->
+  <!-- Main Storefront Catalog -->
   <main id="catalogSection" class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-5">
+    <!-- Category Tabs & Sort -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <!-- Category Pills -->
       <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
-      <!-- Catalog Source & Sort Selector -->
       <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
         <span id="catalogSourceBadge" class="text-[11px] px-2.5 py-1 rounded-full bg-warmSand text-stone-600 font-medium">
-          Storefront Ready
+          Catalog Ready
         </span>
         <select id="sortSelect" onchange="renderProducts()"
                 class="px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs font-medium text-charcoal focus:outline-none">
@@ -186,12 +173,12 @@
       </div>
     </div>
 
-    <!-- Filter Bar: Gender (All / Men / Women) & Price Range -->
+    <!-- Gender Filter & Price Range Bar -->
     <div class="p-3 sm:p-3.5 rounded-2xl bg-white border border-stone-200/80 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-1.5">
         <span class="text-[11px] font-semibold text-stone-500 mr-1 flex items-center gap-1">
           <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-          <span>Filter:</span>
+          <span>Gender:</span>
         </span>
         <button type="button" id="filterGenderAll" onclick="setGenderFilter('All')"
                 class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-charcoal text-stoneBg transition">
@@ -204,6 +191,10 @@
         <button type="button" id="filterGenderWomen" onclick="setGenderFilter('Women')"
                 class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-warmSand text-stone-700 hover:bg-stone-200 transition">
           Women
+        </button>
+        <button type="button" id="filterGenderUnisex" onclick="setGenderFilter('Unisex')"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-warmSand text-stone-700 hover:bg-stone-200 transition">
+          Unisex
         </button>
       </div>
 
@@ -228,36 +219,34 @@
 
     <!-- Empty Filter State -->
     <div id="emptySearchState" class="hidden text-center py-14 bg-white rounded-3xl border border-stone-200 p-6">
-      <p class="font-serif text-xl font-bold text-charcoal">No clothing items matched your filter</p>
-      <p class="text-xs text-stone-500 mt-1 mb-4">Try another category or clear your search query.</p>
-      <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-charcoal text-stoneBg text-xs font-semibold">
+      <p class="font-serif text-xl font-bold text-charcoal">No items matched your filter</p>
+      <p class="text-xs text-stone-500 mt-1 mb-4">Try another category, gender, price range, or search term.</p>
+      <button type="button" onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-charcoal text-stoneBg text-xs font-semibold">
         Reset Filters
       </button>
     </div>
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- FOOTER WITH MANDATORY COPYRIGHT                                       -->
-  <!-- ===================================================================== -->
+  <!-- Footer -->
   <footer class="bg-charcoal text-stone-300 mt-12 py-10 px-4 sm:px-6">
     <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs">
       <div class="space-y-2">
         <h4 class="font-serif text-lg font-bold text-stoneBg">NORDIC THREADS</h4>
         <p class="text-stone-400 leading-relaxed">
-          Complete clothing store with seasonal winter priority (Jackets, Hoodies, Sweaters, Thermals) and daily wear (Shirts, T-Shirts, Pants, Ethnic Wear, Shoes).
+          Editorial clothing store featuring Winter Wear priority alongside Shirts, T-Shirts, Pants, Shoes, and Ethnic Wear.
         </p>
       </div>
       <div class="space-y-1.5">
         <h5 class="font-semibold text-stoneBg uppercase tracking-wider text-[11px]">Checkout &amp; Payment Rules</h5>
-        <p>• Free shipping on orders ₹599 &amp; above</p>
-        <p>• UPI QR + UTR verification &amp; PIN-checked Cash on Delivery</p>
+        <p>• Free shipping on orders ₹599 &amp; above (₹69 below ₹599)</p>
+        <p>• UPI QR + UTR verification • PIN check for Cash on Delivery</p>
         <p>• Promo code <span class="text-stoneBg font-semibold">WINTER10</span> gives 10% off in bag</p>
       </div>
       <div class="space-y-2">
         <h5 class="font-semibold text-stoneBg uppercase tracking-wider text-[11px]">Account &amp; Admin</h5>
         <div class="flex flex-wrap gap-3">
-          <button onclick="handleAccountClick()" id="footerAccountLink" class="underline hover:text-white">Sign In / Register</button>
-          <button onclick="openAdminModal()" class="underline hover:text-white">Owner Admin Panel</button>
+          <button type="button" onclick="handleAccountClick()" id="footerAccountLink" class="underline hover:text-white">Sign In / Register</button>
+          <button type="button" onclick="openAdminModal()" class="underline hover:text-white">Owner Admin Panel</button>
         </div>
       </div>
     </div>
@@ -267,17 +256,15 @@
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- SLIDE-OUT CART DRAWER (WITH WINTER10 PROMO CODE)                      -->
-  <!-- ===================================================================== -->
+  <!-- Slide-Out Cart Drawer -->
   <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-xs"></div>
   <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-stoneBg shadow-2xl border-l border-stone-200 transform translate-x-full transition-transform duration-300 flex flex-col">
     <div class="p-4 border-b border-stone-200 flex items-center justify-between shrink-0 bg-stoneBg">
       <div>
         <h3 class="font-serif text-xl font-bold text-charcoal">Your Shopping Bag</h3>
-        <p id="shippingProgressText" class="text-[11px] text-emerald-700 font-medium mt-0.5">Add ₹599 for FREE Express Shipping</p>
+        <p id="shippingProgressText" class="text-[11px] text-emerald-700 font-medium mt-0.5">Add ₹599 for FREE Shipping</p>
       </div>
-      <button onclick="toggleCartDrawer(false)" aria-label="Close Cart"
+      <button type="button" onclick="toggleCartDrawer(false)" aria-label="Close Cart"
               class="w-9 h-9 rounded-full bg-warmSand flex items-center justify-center hover:bg-stone-200 shrink-0">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
@@ -290,7 +277,7 @@
     <div id="cartItemsContainer" class="flex-1 overflow-y-auto modal-scroll p-4 space-y-3"></div>
 
     <div id="cartFooter" class="hidden p-4 border-t border-stone-200 bg-white space-y-3 shrink-0">
-      <!-- Delivery & 14-Day Return Assurance -->
+      <!-- Delivery & 14-Day Return Info -->
       <div class="p-2.5 rounded-xl bg-stoneBg border border-stone-200/80 text-[11px] text-stone-600 flex items-start gap-2">
         <i data-lucide="truck" class="w-4 h-4 text-charcoal shrink-0 mt-0.5"></i>
         <p class="leading-relaxed">
@@ -298,7 +285,7 @@
         </p>
       </div>
 
-      <!-- Promo Code Box (WINTER10 = 10% Off) -->
+      <!-- Promo Code Input (WINTER10) -->
       <div class="space-y-1.5">
         <div class="flex items-center gap-2">
           <input id="promoCodeInput" type="text" placeholder="Enter promo code (WINTER10)"
@@ -315,13 +302,14 @@
         </div>
       </div>
 
+      <!-- Totals -->
       <div class="space-y-1 text-xs">
         <div class="flex justify-between text-stone-600">
           <span>Subtotal</span>
           <span id="cartSubtotal" class="font-semibold text-charcoal">₹0</span>
         </div>
         <div id="cartDiscountRow" class="hidden justify-between text-emerald-700 font-medium">
-          <span id="cartDiscountLabel">Promo Discount (WINTER10 • 10% Off)</span>
+          <span id="cartDiscountLabel">WINTER10 (10% Off)</span>
           <span id="cartDiscountAmount">−₹0</span>
         </div>
         <div class="flex justify-between text-stone-600">
@@ -334,24 +322,22 @@
         </div>
       </div>
 
-      <button onclick="openCheckoutModal()"
+      <button type="button" onclick="openCheckoutModal()"
               class="w-full py-3.5 rounded-2xl bg-charcoal text-stoneBg text-sm font-semibold hover:bg-espresso transition">
         Proceed to Checkout
       </button>
     </div>
   </aside>
 
-  <!-- ===================================================================== -->
-  <!-- CHECKOUT MODAL (FREE SHIPPING ₹599 + PIN CODE COD AVAILABILITY)      -->
-  <!-- ===================================================================== -->
+  <!-- Checkout Modal -->
   <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5">
-    <div class="bg-stoneBg w-full max-w-lg max-h-[85dvh] flex flex-col rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
+    <div class="bg-stoneBg w-full max-w-lg max-h-[88dvh] flex flex-col rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
       <div class="px-4 py-3 border-b border-stone-200 flex items-center justify-between bg-stoneBg shrink-0">
         <div>
           <h3 class="font-serif text-lg sm:text-xl font-bold text-charcoal">Express Checkout</h3>
-          <p class="text-[11px] text-stone-500">Free shipping from ₹599 • COD checked by PIN code</p>
+          <p class="text-[11px] text-stone-500">Free shipping ₹599+ • ₹69 below ₹599 • UPI QR + UTR</p>
         </div>
-        <button onclick="closeCheckoutModal()" aria-label="Close Checkout"
+        <button type="button" onclick="closeCheckoutModal()" aria-label="Close Checkout"
                 class="w-9 h-9 rounded-full bg-warmSand flex items-center justify-center hover:bg-stone-200 shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -388,7 +374,7 @@
             <input id="chkPin" type="text" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric"
                    oninput="handlePinCodeInput(this.value)" placeholder="110001"
                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-charcoal" />
-            <p id="codPinStatusMsg" class="hidden text-[11px] mt-1 font-medium"></p>
+            <p id="codPinStatusMsg" class="hidden text-[11px] mt-1 font-semibold"></p>
           </div>
         </div>
 
@@ -396,7 +382,7 @@
         <div class="pt-1">
           <div class="flex items-center justify-between mb-1.5 gap-2">
             <label class="text-xs font-semibold text-stone-700">Payment Method</label>
-            <span id="codEligibilityNote" class="text-[11px] text-stone-500 text-right">COD available (enter PIN to verify area)</span>
+            <span id="codEligibilityNote" class="text-[11px] text-stone-500 text-right">Enter PIN code to check COD</span>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <label class="flex items-center gap-2 p-3 rounded-xl bg-white border border-stone-200 cursor-pointer has-[:checked]:border-charcoal has-[:checked]:bg-warmSand/70">
@@ -411,13 +397,13 @@
               <input id="payCodRadio" type="radio" name="paymentMethod" value="cod" onchange="togglePaymentBox()" class="accent-charcoal" />
               <div class="min-w-0">
                 <span class="text-xs font-semibold text-charcoal block">Cash on Delivery</span>
-                <span id="codLockTag" class="text-[10px] text-emerald-700 font-medium block">Available</span>
+                <span id="codLockTag" class="text-[10px] text-stone-500 font-medium block">PIN Check</span>
               </div>
             </label>
           </div>
         </div>
 
-        <!-- UPI QR & UTR Verification Section -->
+        <!-- UPI QR & UTR Box -->
         <div id="upiQrSection" class="p-3.5 rounded-2xl bg-white border border-stone-200 space-y-2.5 text-center">
           <div class="flex items-center justify-between text-xs">
             <span class="font-semibold text-charcoal">Scan &amp; Pay via UPI</span>
@@ -434,9 +420,11 @@
             <label class="block text-[11px] font-semibold text-stone-700 mb-1">Enter UPI Transaction / UTR ID *</label>
             <input id="chkUtrNumber" type="text" minlength="6" maxlength="30" placeholder="e.g., 432918472910"
                    class="w-full px-3.5 py-2.5 rounded-xl bg-stoneBg border border-stone-200 text-xs font-mono focus:outline-none focus:border-charcoal" />
-            <p class="text-[10px] text-stone-500 mt-1">Order stays <strong>Pending Admin Approval</strong> until Owner Admin verifies UTR.</p>
+            <p class="text-[10px] text-stone-500 mt-1">Order stays <strong>Pending Verification</strong> until Owner Admin confirms UTR.</p>
           </div>
         </div>
+
+        <p id="checkoutErrorMsg" class="hidden text-xs text-red-600 bg-red-50 p-2.5 rounded-xl border border-red-200 font-medium"></p>
 
         <div class="p-3 rounded-2xl bg-warmSand flex items-center justify-between">
           <span class="text-xs font-medium text-stone-600">Payable Total</span>
@@ -451,14 +439,12 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- QUICK VIEW MODAL                                                      -->
-  <!-- ===================================================================== -->
+  <!-- Quick View Modal -->
   <div id="quickViewModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5">
-    <div class="bg-stoneBg w-full max-w-3xl max-h-[85dvh] flex flex-col rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
+    <div class="bg-stoneBg w-full max-w-3xl max-h-[88dvh] flex flex-col rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
       <div class="px-4 py-3 border-b border-stone-200 flex items-center justify-between bg-stoneBg shrink-0">
         <span class="font-serif text-base sm:text-lg font-bold text-charcoal">Item Details &amp; Reviews</span>
-        <button onclick="closeQuickView()" aria-label="Close Quick View"
+        <button type="button" onclick="closeQuickView()" aria-label="Close Quick View"
                 class="w-9 h-9 rounded-full bg-warmSand text-charcoal flex items-center justify-center hover:bg-stone-200 shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -467,14 +453,12 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- WISHLIST MODAL                                                        -->
-  <!-- ===================================================================== -->
+  <!-- Wishlist Modal -->
   <div id="wishlistModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5">
-    <div class="bg-stoneBg w-full max-w-lg max-h-[85dvh] flex flex-col rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
+    <div class="bg-stoneBg w-full max-w-lg max-h-[88dvh] flex flex-col rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
       <div class="px-4 py-3 border-b border-stone-200 flex items-center justify-between bg-stoneBg shrink-0">
         <h3 class="font-serif text-lg sm:text-xl font-bold text-charcoal">Saved Wishlist</h3>
-        <button onclick="closeWishlistModal()" aria-label="Close Wishlist"
+        <button type="button" onclick="closeWishlistModal()" aria-label="Close Wishlist"
                 class="w-9 h-9 rounded-full bg-warmSand text-charcoal flex items-center justify-center hover:bg-stone-200 shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -483,14 +467,12 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- CUSTOMER AUTH MODAL (SIGN IN / CREATE ACCOUNT)                        -->
-  <!-- ===================================================================== -->
+  <!-- Customer Auth Modal (Sign In / Sign Up) -->
   <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5">
-    <div class="bg-stoneBg w-full max-w-md max-h-[85dvh] flex flex-col rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
+    <div class="bg-stoneBg w-full max-w-md max-h-[88dvh] flex flex-col rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
       <div class="px-4 py-3 border-b border-stone-200 flex items-center justify-between bg-stoneBg shrink-0">
         <h3 id="authModalTitle" class="font-serif text-lg sm:text-xl font-bold text-charcoal">Welcome Back</h3>
-        <button onclick="closeAuthModal()" aria-label="Close Auth Modal"
+        <button type="button" onclick="closeAuthModal()" aria-label="Close Auth Modal"
                 class="w-9 h-9 rounded-full bg-warmSand text-charcoal flex items-center justify-center hover:bg-stone-200 shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -503,7 +485,7 @@
           </button>
           <button type="button" id="tabRegisterBtn" onclick="switchAuthMode('register')"
                   class="py-2 rounded-xl text-xs font-semibold text-stone-500 transition">
-            Create Account
+            Sign Up
           </button>
         </div>
 
@@ -530,6 +512,7 @@
             </div>
           </div>
           <p id="authErrorMsg" class="hidden text-xs text-red-600 bg-red-50 p-2.5 rounded-xl border border-red-200 font-medium"></p>
+          <p id="authInfoMsg" class="hidden text-xs text-emerald-700 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 font-medium"></p>
           <button id="authSubmitBtn" type="submit"
                   class="w-full py-3 rounded-2xl bg-charcoal text-stoneBg text-sm font-semibold hover:bg-espresso transition">
             Sign In
@@ -539,17 +522,15 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- ACCOUNT & ORDER HISTORY MODAL                                         -->
-  <!-- ===================================================================== -->
+  <!-- My Orders & Account Modal -->
   <div id="accountModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5">
-    <div class="bg-stoneBg w-full max-w-lg max-h-[85dvh] flex flex-col rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
+    <div class="bg-stoneBg w-full max-w-lg max-h-[88dvh] flex flex-col rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
       <div class="px-4 py-3 border-b border-stone-200 flex items-center justify-between bg-stoneBg shrink-0">
         <div>
           <h3 id="accUserName" class="font-serif text-lg sm:text-xl font-bold text-charcoal">Member</h3>
           <p id="accUserEmail" class="text-[11px] text-stone-500"></p>
         </div>
-        <button onclick="closeAccountModal()" aria-label="Close Account"
+        <button type="button" onclick="closeAccountModal()" aria-label="Close Account"
                 class="w-9 h-9 rounded-full bg-warmSand text-charcoal flex items-center justify-center hover:bg-stone-200 shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -559,16 +540,15 @@
           <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500">My Orders</h4>
           <button type="button" onclick="logoutUser()" class="text-xs font-semibold text-red-600 hover:underline">Sign Out</button>
         </div>
+        <p id="accountErrorMsg" class="hidden text-xs text-red-600 bg-red-50 p-2.5 rounded-xl border border-red-200 font-medium"></p>
         <div id="accountOrdersList" class="space-y-2.5"></div>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- OWNER ADMIN PANEL MODAL (STRICT UID LOCK + MOBILE-SAFE SCROLL)        -->
-  <!-- ===================================================================== -->
+  <!-- Owner Admin Panel Modal (Locked strictly to ADMIN_UID) -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5">
-    <div class="bg-stoneBg w-full max-w-4xl max-h-[85dvh] flex flex-col rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
+    <div class="bg-stoneBg w-full max-w-4xl max-h-[88dvh] flex flex-col rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
       <div class="px-4 py-3 border-b border-stone-200 flex items-center justify-between bg-stoneBg shrink-0">
         <div class="flex items-center gap-2">
           <span class="w-8 h-8 rounded-xl bg-charcoal text-stoneBg flex items-center justify-center shrink-0">
@@ -576,13 +556,13 @@
           </span>
           <span class="font-serif text-base sm:text-lg font-bold text-charcoal">Owner Admin</span>
         </div>
-        <button onclick="closeAdminModal()" aria-label="Close Admin Panel"
+        <button type="button" onclick="closeAdminModal()" aria-label="Close Admin Panel"
                 class="w-9 h-9 rounded-full bg-warmSand text-charcoal flex items-center justify-center hover:bg-stone-200 shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <!-- STEP 1: OWNER ADMIN LOGIN GATE -->
+      <!-- Step 1: Owner Admin Login Gate -->
       <div id="adminLoginGate" class="flex-1 overflow-y-auto modal-scroll p-4 sm:p-6">
         <div class="max-w-sm mx-auto space-y-3">
           <div class="text-center space-y-1.5">
@@ -591,19 +571,19 @@
             </div>
             <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">Owner Admin Access</h3>
             <p id="adminGateDescription" class="text-xs text-stone-500 leading-relaxed">
-              Sign in with your verified Owner Admin account to manage products, UPI settings, and orders.
+              Sign in with the verified Owner Admin account (ajeetgurjarraseri90@gmail.com) to manage catalog, orders, and UPI settings.
             </p>
           </div>
 
           <form onsubmit="unlockAdminPanel(event)" class="space-y-3">
             <div>
               <label class="block text-[11px] font-semibold text-stone-700 mb-1">Owner Admin Email</label>
-              <input id="adminEmailInput" type="email" required placeholder="Owner Admin Email"
+              <input id="adminEmailInput" type="email" required value="ajeetgurjarraseri90@gmail.com"
                      class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-charcoal" />
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-stone-700 mb-1">Owner Admin Password</label>
-              <input id="adminPassInput" type="password" required placeholder="Owner Admin Password"
+              <input id="adminPassInput" type="password" required placeholder="Enter Owner Admin Password"
                      class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-charcoal" />
             </div>
             <p id="adminPassError" class="hidden text-xs text-red-600 bg-red-50 p-2.5 rounded-xl border border-red-200 font-medium"></p>
@@ -615,7 +595,7 @@
         </div>
       </div>
 
-      <!-- STEP 2: OWNER ADMIN DASHBOARD -->
+      <!-- Step 2: Owner Admin Dashboard -->
       <div id="adminDashboard" class="hidden flex-1 flex flex-col overflow-hidden">
         <div class="px-4 py-2.5 border-b border-stone-200 bg-warmSand/50 shrink-0">
           <div class="grid grid-cols-3 gap-1.5 bg-warmSand p-1 rounded-xl">
@@ -625,7 +605,7 @@
             </button>
             <button type="button" onclick="switchAdminTab('addProduct')" id="admTabProduct"
                     class="py-2 px-2 rounded-lg text-xs font-semibold text-stone-600 truncate">
-              + Upload Dress
+              + Upload Item
             </button>
             <button type="button" onclick="switchAdminTab('settings')" id="admTabSettings"
                     class="py-2 px-2 rounded-lg text-xs font-semibold text-stone-600 truncate">
@@ -634,70 +614,71 @@
           </div>
         </div>
 
-        <!-- Tab 1: Orders Management -->
+        <!-- Admin Tab 1: Orders -->
         <div id="adminSectionOrders" class="flex-1 overflow-y-auto modal-scroll p-4 space-y-3"></div>
 
-        <!-- Tab 2: Upload Dress & Manage Products -->
+        <!-- Admin Tab 2: Upload Item & Manage All Products -->
         <div id="adminSectionProduct" class="hidden flex-1 overflow-y-auto modal-scroll p-4 space-y-5">
           <form onsubmit="adminAddProduct(event)" class="bg-white p-4 rounded-2xl border border-stone-200 space-y-3">
             <h4 class="font-serif text-base sm:text-lg font-bold text-charcoal">Upload New Clothing Item</h4>
+            <p id="adminProductErrorMsg" class="hidden text-xs text-red-600 bg-red-50 p-2.5 rounded-xl border border-red-200 font-medium"></p>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input id="admProdName" type="text" required placeholder="Item Title (e.g., Oslo Fleece Jacket / Oxford Shirt)"
+              <input id="admProdName" type="text" required placeholder="Item Title (e.g., Nordic Thermal Jacket)"
                      class="px-3.5 py-2.5 rounded-xl bg-stoneBg border border-stone-200 text-xs" />
               <select id="admProdCat" class="px-3.5 py-2.5 rounded-xl bg-stoneBg border border-stone-200 text-xs">
-                <option value="Jackets">Jackets (Winter Priority)</option>
-                <option value="Hoodies">Hoodies (Winter Priority)</option>
-                <option value="Sweaters">Sweaters (Winter Priority)</option>
-                <option value="Thermals">Thermals (Winter Priority)</option>
+                <option value="Winter Wear">Winter Wear (Priority)</option>
                 <option value="Shirts">Shirts</option>
                 <option value="T-Shirts">T-Shirts</option>
                 <option value="Pants">Pants</option>
-                <option value="Ethnic Wear">Ethnic Wear (Lehengas, Kurtis &amp; Suits)</option>
                 <option value="Shoes">Shoes</option>
+                <option value="Ethnic Wear">Ethnic Wear</option>
               </select>
-              <input id="admProdPrice" type="number" required min="199" placeholder="Selling Price ₹ (e.g., 799)"
+              <input id="admProdPrice" type="number" required min="99" placeholder="Selling Price ₹ (e.g., 899)"
                      class="px-3.5 py-2.5 rounded-xl bg-stoneBg border border-stone-200 text-xs" />
-              <input id="admProdMrp" type="number" required min="299" placeholder="Compare-at MRP ₹ (e.g., 1499)"
+              <input id="admProdMrp" type="number" required min="199" placeholder="Compare-at MRP ₹ (e.g., 1499)"
                      class="px-3.5 py-2.5 rounded-xl bg-stoneBg border border-stone-200 text-xs" />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
-                <label class="block text-[11px] font-semibold text-stone-700 mb-1">Gender Target</label>
+                <label class="block text-[11px] font-semibold text-stone-700 mb-1">Gender</label>
                 <select id="admProdGender" class="w-full px-3.5 py-2.5 rounded-xl bg-stoneBg border border-stone-200 text-xs">
-                  <option value="All">All / Unisex</option>
+                  <option value="Unisex">Unisex</option>
                   <option value="Men">Men</option>
                   <option value="Women">Women</option>
+                  <option value="All">All</option>
                 </select>
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-stone-700 mb-1">Badge Tag</label>
+                <label class="block text-[11px] font-semibold text-stone-700 mb-1">Badge</label>
                 <select id="admProdBadge" class="w-full px-3.5 py-2.5 rounded-xl bg-stoneBg border border-stone-200 text-xs">
                   <option value="Winter Pick">Winter Pick</option>
                   <option value="Bestseller">Bestseller</option>
-                  <option value="Best Value">Best Value</option>
                   <option value="Everyday Staple">Everyday Staple</option>
+                  <option value="Best Value">Best Value</option>
                 </select>
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-stone-700 mb-1">Available Sizes</label>
+                <label class="block text-[11px] font-semibold text-stone-700 mb-1">Sizes</label>
                 <input id="admProdSizes" type="text" value="S, M, L, XL"
                        class="w-full px-3.5 py-2.5 rounded-xl bg-stoneBg border border-stone-200 text-xs" />
               </div>
             </div>
 
-            <!-- Gallery Image Picker (Up to 4 Photos) -->
+            <!-- Gallery Image Picker + Fallback Image URL -->
             <div class="p-3 rounded-2xl bg-stoneBg border border-dashed border-stone-300 space-y-2">
-              <label class="block text-xs font-semibold text-charcoal">Select Up to 4 Clothing Photos *</label>
-              <input id="admGalleryInput" type="file" accept="image/*" multiple required onchange="handleAdminGallerySelect(event)"
+              <label class="block text-xs font-semibold text-charcoal">Upload Photos (Up to 4 to product-images bucket)</label>
+              <input id="admGalleryInput" type="file" accept="image/*" multiple onchange="handleAdminGallerySelect(event)"
                      class="block w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-charcoal file:text-stoneBg cursor-pointer" />
-              <p class="text-[10px] text-stone-500">Auto-compressed (max 900px JPEG) &amp; uploaded to product-images bucket.</p>
+              <input id="admFallbackImageUrl" type="url" placeholder="Or fallback Image URL (https://...)"
+                     class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs" />
               <div id="admGalleryPreview" class="grid grid-cols-4 gap-2 pt-1 hidden"></div>
             </div>
 
             <div>
-              <label class="block text-[11px] font-semibold text-stone-700 mb-1">5-Line Product Specs (One per line) *</label>
-              <textarea id="admProdSpecsInput" rows="5" required placeholder="Fabric: Breathable high-density weave&#10;Comfort: Soft hand-feel for all-day wear&#10;Fit: Tailored modern silhouette&#10;Durability: Reinforced seams &amp; color retention&#10;Care: Easy cold machine wash"
+              <label class="block text-[11px] font-semibold text-stone-700 mb-1">Specifications (One per line)</label>
+              <textarea id="admProdSpecsInput" rows="4" required placeholder="Fabric: Breathable high-density weave&#10;Comfort: Soft hand-feel for all-day wear&#10;Fit: Tailored modern silhouette&#10;Care: Easy cold machine wash"
                         class="w-full px-3.5 py-2.5 rounded-xl bg-stoneBg border border-stone-200 text-xs"></textarea>
             </div>
 
@@ -707,17 +688,18 @@
             </button>
           </form>
 
+          <!-- Full Product List in Admin (Starter + DB) with Price Edit & Delete -->
           <div class="space-y-2">
             <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500">All Storefront &amp; Database Products</h4>
             <div id="adminProductList" class="space-y-2"></div>
           </div>
         </div>
 
-        <!-- Tab 3: UPI & Store Settings -->
+        <!-- Admin Tab 3: UPI & Store Settings -->
         <div id="adminSectionSettings" class="hidden flex-1 overflow-y-auto modal-scroll p-4">
           <form onsubmit="saveAdminSettings(event)" class="bg-white p-4 rounded-2xl border border-stone-200 space-y-3.5 max-w-md mx-auto">
-            <h4 class="font-serif text-base sm:text-lg font-bold text-charcoal">UPI QR &amp; Store Settings</h4>
-            <p class="text-xs text-stone-500">Saved via update on store_settings where id = 1.</p>
+            <h4 class="font-serif text-base sm:text-lg font-bold text-charcoal">UPI &amp; Store Settings</h4>
+            <p id="adminSettingsErrorMsg" class="hidden text-xs text-red-600 bg-red-50 p-2.5 rounded-xl border border-red-200 font-medium"></p>
             <div>
               <label class="block text-xs font-semibold text-stone-700 mb-1">Active UPI ID *</label>
               <input id="admUpiInput" type="text" required placeholder="yourname@okicici"
@@ -738,20 +720,17 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- TOAST NOTIFICATION BANNER                                             -->
-  <!-- ===================================================================== -->
+  <!-- Toast Banner -->
   <div id="toastBanner" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-charcoal text-stoneBg text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 max-w-[92vw] text-center">
     Notification
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- APPLICATION JAVASCRIPT                                                  -->
-  <!-- ===================================================================== -->
   <script>
-    // 1. SUPABASE CONFIGURATION & HARD-CODED OWNER ADMIN UID
-    const SUPABASE_URL = 'https://ifkngslkmhqoahwtxyaf.supabase.co';
-    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_q60_x-a4lY_cC_5G7F35Qg_1nQ8tX_o';
+    // =====================================================================
+    // 1. SUPABASE CONFIGURATION & STRICT ADMIN UID
+    // =====================================================================
+    const SUPABASE_URL = 'https://xexlbmxqvkbwopkyoxbr.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_aKOsTvaA5TPWszZvmT5X4w_2yJaBULu';
     const ADMIN_UID = '5594ac9d-434b-40eb-a2bf-58f6f09ef180';
     const STORAGE_BUCKET = 'product-images';
 
@@ -767,39 +746,45 @@
         });
       }
     } catch (err) {
-      console.error('Supabase initialization error:', err);
+      console.error('Supabase client init error:', err);
     }
 
+    // =====================================================================
     // 2. CATEGORIES & WINTER PRIORITY RANKING
-    const CATEGORIES = ['All', 'Jackets', 'Hoodies', 'Sweaters', 'Thermals', 'Shirts', 'T-Shirts', 'Pants', 'Ethnic Wear', 'Shoes'];
+    // =====================================================================
+    const CATEGORIES = ['All', 'Winter Wear', 'Shirts', 'T-Shirts', 'Pants', 'Shoes', 'Ethnic Wear'];
     const WINTER_PRIORITY_RANK = {
-      Jackets: 1,
-      Hoodies: 2,
-      Sweaters: 3,
-      Thermals: 4,
-      Shirts: 5,
-      'T-Shirts': 6,
-      Pants: 7,
-      'Ethnic Wear': 8,
-      Shoes: 9
+      'Winter Wear': 1,
+      Shirts: 2,
+      'T-Shirts': 3,
+      Pants: 4,
+      Shoes: 5,
+      'Ethnic Wear': 6
     };
 
-    function inferGenderForProduct(category, title = '') {
-      const cat = String(category || '');
-      const text = `${cat} ${title}`.toLowerCase();
-      if (cat === 'Ethnic Wear' || /lehenga|kurti|saree|suit|dupatta|women|ladies/.test(text)) {
-        return 'Women';
+    function normalizeCategory(rawCat) {
+      const val = String(rawCat || '').trim();
+      if (['Jackets', 'Hoodies', 'Sweaters', 'Thermals', 'Winter Wear'].includes(val)) {
+        return 'Winter Wear';
       }
-      if (/men|mens|shirt|t-shirt|tshirt|pant|trouser|chino/.test(text) && !['Sweaters', 'Hoodies', 'Jackets', 'Thermals', 'Shoes'].includes(cat)) {
-        return 'Men';
-      }
-      return 'All';
+      if (CATEGORIES.includes(val)) return val;
+      return 'Winter Wear';
     }
 
-    function matchesGenderFilter(product, genderFilter) {
-      if (!genderFilter || genderFilter === 'All') return true;
-      const g = product.gender || inferGenderForProduct(product.category, product.name);
-      return g === genderFilter;
+    function normalizeGender(rawGender, category = '', title = '') {
+      const g = String(rawGender || '').trim();
+      if (['All', 'Men', 'Women', 'Unisex'].includes(g)) return g;
+      const combined = `${category} ${title}`.toLowerCase();
+      if (/ethnic|lehenga|kurti|saree|suit|dupatta|women/.test(combined)) return 'Women';
+      if (/\bmen\b|\bmens\b/.test(combined)) return 'Men';
+      return 'Unisex';
+    }
+
+    function matchesGenderFilter(product, filterVal) {
+      if (!filterVal || filterVal === 'All') return true;
+      const pGender = normalizeGender(product.gender, product.category, product.name);
+      if (filterVal === 'Unisex') return pGender === 'Unisex' || pGender === 'All';
+      return pGender === filterVal;
     }
 
     function matchesPriceRange(price, rangeKey) {
@@ -812,18 +797,20 @@
       return true;
     }
 
-    // 3. DETERMINISTIC REVIEW & RATING ENGINE (4.0 - 4.9 RATING, 70 - 100 COUNT, 4 - 5 POSITIVE REVIEWS)
+    // =====================================================================
+    // 3. DETERMINISTIC REVIEW ENGINE (4.0-4.9 RATING, 70-100 COUNT, 4-5 REVIEWS)
+    // =====================================================================
     const POSITIVE_REVIEW_POOL = [
-      { user: 'Aarav S.', rating: 5, comment: 'Fabric quality feels super solid and stitching is clean even after washes.' },
-      { user: 'Priya M.', rating: 5, comment: 'Exact fit as expected and very comfortable for all-day wear.' },
-      { user: 'Rohan K.', rating: 5, comment: 'Great value for money—looks smart and holds color nicely.' },
-      { user: 'Neha V.', rating: 4, comment: 'Cozy texture and neat finish. Definitely ordering another piece.' },
-      { user: 'Siddharth P.', rating: 5, comment: 'Arrived well-packed with reliable comfort and sharp look.' },
-      { user: 'Ananya G.', rating: 5, comment: 'Soft material, true to size, and super easy to style every day.' }
+      { user: 'Aarav S.', rating: 5, comment: 'Fabric feels substantial, stitching is clean, and warmth is spot-on.' },
+      { user: 'Priya M.', rating: 5, comment: 'True to size fit and super comfortable even after long wear.' },
+      { user: 'Rohan K.', rating: 5, comment: 'Clean finish and great value—looks sharp in person.' },
+      { user: 'Neha V.', rating: 4, comment: 'Soft texture and neat detailing. Very happy with the quality.' },
+      { user: 'Siddharth P.', rating: 5, comment: 'Well-constructed piece that holds shape nicely after wash.' },
+      { user: 'Ananya G.', rating: 5, comment: 'Easy to style and comfortable for daily or seasonal wear.' }
     ];
 
     function hashString(str) {
-      const s = String(str || 'nordic-item');
+      const s = String(str || 'nordic-threads');
       let h = 2166136261;
       for (let i = 0; i < s.length; i++) {
         h ^= s.charCodeAt(i);
@@ -833,120 +820,69 @@
     }
 
     function buildReviewMetrics(seedKey) {
-      const hash = hashString(seedKey);
-      const ratingTenth = 40 + (hash % 10);
-      const rating = (ratingTenth / 10).toFixed(1);
-      const reviewsCount = 70 + (hash % 31);
-      const displayCount = 4 + (hash % 2);
+      const h = hashString(seedKey);
+      const rating = ((40 + (h % 10)) / 10).toFixed(1);
+      const reviewsCount = 70 + (h % 31);
+      const snippetCount = 4 + (h % 2);
       const positiveReviews = [];
-      for (let i = 0; i < displayCount; i++) {
-        const item = POSITIVE_REVIEW_POOL[(hash + i * 2) % POSITIVE_REVIEW_POOL.length];
-        positiveReviews.push({
-          user: item.user,
-          rating: 5,
-          comment: item.comment
-        });
+      for (let i = 0; i < snippetCount; i++) {
+        const item = POSITIVE_REVIEW_POOL[(h + i * 2) % POSITIVE_REVIEW_POOL.length];
+        positiveReviews.push({ user: item.user, rating: 5, comment: item.comment });
       }
       return { rating, reviewsCount, positiveReviews };
     }
 
-    // 4. STARTER FALLBACK CATALOG (WINTER FIRST + SHIRTS, T-SHIRTS, PANTS, ETHNIC WEAR & SHOES)
+    // =====================================================================
+    // 4. STARTER CATALOG (WINTER WEAR FIRST + SHIRTS, T-SHIRTS, PANTS, SHOES, ETHNIC WEAR)
+    // =====================================================================
     const FALLBACK_PRODUCTS = [
       {
-        id: 'starter-jacket-1',
-        name: 'Svalbard Quilted Puffer Jacket',
-        category: 'Jackets',
-        gender: 'All',
+        id: 'starter-winter-1',
+        name: 'Svalbard Thermal Puffer Jacket',
+        category: 'Winter Wear',
+        gender: 'Unisex',
         price: 1899,
-        originalPrice: 3299,
+        originalPrice: 3199,
         badge: 'Winter Pick',
         images: [
           'https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=700&q=80',
           'https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=700&q=80'
         ],
-        fallback: 'https://placehold.co/600x750/EFECE6/1A1918?text=Puffer+Jacket',
+        fallback: 'https://placehold.co/600x750/EFECE6/1A1918?text=Winter+Wear',
         sizes: ['S', 'M', 'L', 'XL'],
         specs: [
-          'Outer Shell: Wind-resistant matte ripstop weave',
-          'Insulation: Warm thermal fill designed for cold winter days',
-          'Closure: Full front zip with stand-up collar protection',
-          'Pockets: Deep side pockets for winter essentials',
-          'Care: Gentle cold wash, quick-dry build'
+          'Insulation: High-loft thermal fill for cold weather protection',
+          'Shell: Wind-resistant matte weave with structured collar',
+          'Fit: Relaxed layering cut over sweaters or thermals',
+          'Care: Gentle cold wash, air dry'
         ],
         isDbItem: false
       },
       {
-        id: 'starter-hoodie-1',
-        name: 'Bergen Heavyweight Fleece Hoodie',
-        category: 'Hoodies',
-        gender: 'All',
+        id: 'starter-winter-2',
+        name: 'Bergen Brushed Fleece Hoodie',
+        category: 'Winter Wear',
+        gender: 'Unisex',
         price: 1199,
-        originalPrice: 2199,
+        originalPrice: 2099,
         badge: 'Bestseller',
         images: [
           'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80',
-          'https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=700&q=80'
+          'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80'
         ],
-        fallback: 'https://placehold.co/600x750/EFECE6/1A1918?text=Fleece+Hoodie',
+        fallback: 'https://placehold.co/600x750/EFECE6/1A1918?text=Winter+Hoodie',
         sizes: ['S', 'M', 'L', 'XL'],
         specs: [
-          'Fabric: Soft brushed fleece for cozy winter warmth',
-          'Fit: Relaxed structured silhouette with ribbed cuffs',
-          'Hood: Double-layered hood with adjustable drawcords',
-          'Utility: Spacious front kangaroo pocket',
+          'Fabric: Heavyweight brushed cotton-fleece interior',
+          'Details: Ribbed cuffs, double-lined hood, kangaroo pocket',
+          'Fit: Clean everyday winter silhouette',
           'Care: Machine wash cold inside out'
         ],
         isDbItem: false
       },
       {
-        id: 'starter-sweater-1',
-        name: 'Oslo Textured Knit Sweater',
-        category: 'Sweaters',
-        gender: 'All',
-        price: 999,
-        originalPrice: 1799,
-        badge: 'Winter Pick',
-        images: [
-          'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80',
-          'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=700&q=80'
-        ],
-        fallback: 'https://placehold.co/600x750/EFECE6/1A1918?text=Knit+Sweater',
-        sizes: ['S', 'M', 'L', 'XL'],
-        specs: [
-          'Knit: Classic textured yarn with balanced insulation',
-          'Comfort: Soft breathable finish suitable for indoor & outdoor wear',
-          'Trim: Ribbed collar, cuffs, and hem hold clean shape',
-          'Versatility: Pairs effortlessly with chinos or denims',
-          'Care: Gentle cycle or hand wash flat dry'
-        ],
-        isDbItem: false
-      },
-      {
-        id: 'starter-thermal-1',
-        name: 'Nordic Heat-Lock Thermal Top',
-        category: 'Thermals',
-        gender: 'All',
-        price: 549,
-        originalPrice: 999,
-        badge: 'Best Value',
-        images: [
-          'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=700&q=80',
-          'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=700&q=80'
-        ],
-        fallback: 'https://placehold.co/600x750/EFECE6/1A1918?text=Thermal+Top',
-        sizes: ['S', 'M', 'L', 'XL'],
-        specs: [
-          'Layering: Lightweight warmth worn directly under shirts or sweaters',
-          'Fabric: Stretch thermal blend moves naturally with you',
-          'Seams: Smooth flat seams reduce friction all day',
-          'Profile: Low-bulk cut stays hidden under outer layers',
-          'Care: Machine washable with color-lock retention'
-        ],
-        isDbItem: false
-      },
-      {
-        id: 'starter-shirt-1',
-        name: 'Stockholm Crisp Button-Down Shirt',
+        id: 'starter-shirts-1',
+        name: 'Stockholm Crisp Oxford Shirt',
         category: 'Shirts',
         gender: 'Men',
         price: 799,
@@ -956,25 +892,24 @@
           'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80',
           'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80'
         ],
-        fallback: 'https://placehold.co/600x750/EFECE6/1A1918?text=Button+Shirt',
+        fallback: 'https://placehold.co/600x750/EFECE6/1A1918?text=Oxford+Shirt',
         sizes: ['S', 'M', 'L', 'XL'],
         specs: [
-          'Fabric: Crisp woven cotton blend with clean drape',
-          'Collar: Structured collar keeps sharp shape all day',
-          'Fit: Tailored everyday fit for work, casual, or layering',
-          'Details: Neat placket and buttoned cuffs',
+          'Fabric: Breathable woven cotton oxford weave',
+          'Collar: Button-down collar holds crisp shape',
+          'Fit: Tailored everyday drape for work or casual wear',
           'Care: Machine wash warm, easy steam or iron'
         ],
         isDbItem: false
       },
       {
-        id: 'starter-tshirt-1',
-        name: 'Bergen Heavy Crewneck T-Shirt',
+        id: 'starter-tshirts-1',
+        name: 'Oslo Heavyweight Crew T-Shirt',
         category: 'T-Shirts',
-        gender: 'Men',
+        gender: 'Unisex',
         price: 499,
         originalPrice: 899,
-        badge: 'Everyday Staple',
+        badge: 'Best Value',
         images: [
           'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80',
           'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=700&q=80'
@@ -982,17 +917,16 @@
         fallback: 'https://placehold.co/600x750/EFECE6/1A1918?text=Crew+T-Shirt',
         sizes: ['S', 'M', 'L', 'XL'],
         specs: [
-          'Fabric: Combed cotton jersey with soft natural feel',
-          'Neckline: Ribbed crewneck holds shape after repeated washes',
-          'Fit: Relaxed everyday drape for solo or layered wear',
-          'Breathability: Comfortable across seasons',
-          'Care: Machine wash cold with mild detergent'
+          'Fabric: Combed jersey cotton with soft natural touch',
+          'Neckline: Reinforced rib collar prevents sagging',
+          'Fit: Versatile daily fit for solo or layered wear',
+          'Care: Machine wash cold'
         ],
         isDbItem: false
       },
       {
         id: 'starter-pants-1',
-        name: 'Copenhagen Tailored Chino Pants',
+        name: 'Copenhagen Tapered Chino Pants',
         category: 'Pants',
         gender: 'Men',
         price: 1099,
@@ -1006,16 +940,37 @@
         sizes: ['30', '32', '34', '36'],
         specs: [
           'Fabric: Mid-weight cotton twill with slight stretch',
-          'Fit: Clean tapered leg for a modern everyday profile',
-          'Waistband: Secure closure with deep functional pockets',
-          'Versatility: Suitable for office hours, travel, and weekends',
+          'Fit: Modern tapered leg with clean waist finish',
+          'Pockets: Deep side and buttoned welt back pockets',
           'Care: Machine washable with fade-resistant dye'
         ],
         isDbItem: false
       },
       {
+        id: 'starter-shoes-1',
+        name: 'Nordic Cushioned Street Sneakers',
+        category: 'Shoes',
+        gender: 'Unisex',
+        price: 1499,
+        originalPrice: 2499,
+        badge: 'Bestseller',
+        images: [
+          'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=80'
+        ],
+        fallback: 'https://placehold.co/600x750/EFECE6/1A1918?text=Sneakers',
+        sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10'],
+        specs: [
+          'Upper: Breathable mesh &amp; structured overlay panels',
+          'Comfort: Cushioned footbed for all-day walking',
+          'Outsole: Textured traction grip for daily surfaces',
+          'Care: Wipe clean with damp cloth'
+        ],
+        isDbItem: false
+      },
+      {
         id: 'starter-ethnic-1',
-        name: 'Jaipur Embroidered Festive Lehenga Set',
+        name: 'Jaipur Festive Embroidered Set',
         category: 'Ethnic Wear',
         gender: 'Women',
         price: 2199,
@@ -1028,50 +983,28 @@
         fallback: 'https://placehold.co/600x750/EFECE6/1A1918?text=Ethnic+Wear',
         sizes: ['S', 'M', 'L', 'XL'],
         specs: [
-          'Fabric: Rich woven blend with subtle festive embroidery',
-          'Set Includes: Flared skirt, matching blouse piece, and dupatta',
-          'Comfort: Soft inner lining for easy movement',
-          'Occasion: Ideal for festive gatherings, weddings, and celebrations',
-          'Care: Gentle dry clean recommended to preserve embroidery'
-        ],
-        isDbItem: false
-      },
-      {
-        id: 'starter-shoes-1',
-        name: 'Nordic Cushioned Everyday Sneakers',
-        category: 'Shoes',
-        gender: 'All',
-        price: 1499,
-        originalPrice: 2499,
-        badge: 'Everyday Staple',
-        images: [
-          'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80',
-          'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=80'
-        ],
-        fallback: 'https://placehold.co/600x750/EFECE6/1A1918?text=Everyday+Shoes',
-        sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10'],
-        specs: [
-          'Upper: Breathable knit & synthetic suede panels',
-          'Cushioning: Shock-absorbing insole for all-day walking comfort',
-          'Outsole: Textured non-slip grip for city streets',
-          'Fit: True-to-size lace-up support for daily wear',
-          'Care: Wipe clean with damp cloth and air dry'
+          'Fabric: Rich woven blend with refined festive embroidery',
+          'Set: Coordinated ensemble with soft inner lining',
+          'Occasion: Suitable for festive events and celebrations',
+          'Care: Gentle dry clean recommended'
         ],
         isDbItem: false
       }
     ].map(item => {
-      const metrics = buildReviewMetrics(item.id);
+      const m = buildReviewMetrics(item.id);
       return {
         ...item,
-        rating: metrics.rating,
-        reviewsCount: metrics.reviewsCount,
-        positiveReviews: metrics.positiveReviews
+        rating: m.rating,
+        reviewsCount: m.reviewsCount,
+        positiveReviews: m.positiveReviews
       };
     });
 
     let PRODUCTS = [...FALLBACK_PRODUCTS];
 
-    // 5. APPLICATION STATE
+    // =====================================================================
+    // 5. STATE & HELPERS
+    // =====================================================================
     const state = {
       selectedCategory: 'All',
       selectedGender: 'All',
@@ -1111,12 +1044,21 @@
       toastTimer = setTimeout(() => banner.classList.add('opacity-0'), 3200);
     }
 
-    // 6. SUPABASE LOADERS (PRODUCTS, STORE SETTINGS, ORDERS)
+    function formatErrorMessage(err, fallbackText) {
+      if (!err) return fallbackText;
+      if (typeof err === 'string') return err;
+      return err.message || err.error_description || fallbackText;
+    }
+
+    // =====================================================================
+    // 6. SUPABASE DATA LOADERS (PRODUCTS, STORE SETTINGS, ORDERS)
+    // =====================================================================
     async function loadProductsFromSupabase() {
-      const sourceBadge = document.getElementById('catalogSourceBadge');
+      const badgeEl = document.getElementById('catalogSourceBadge');
       if (!supabaseClient) {
         PRODUCTS = [...FALLBACK_PRODUCTS];
-        if (sourceBadge) sourceBadge.textContent = 'Storefront Ready';
+        applyLocalProductAdjustments();
+        if (badgeEl) badgeEl.textContent = 'Catalog Ready';
         renderProducts();
         return;
       }
@@ -1129,44 +1071,53 @@
 
         if (error) throw error;
 
-        if (data && data.length > 0) {
-          const dbMapped = data.map(row => {
-            const metrics = buildReviewMetrics(row.id || row.title);
+        if (Array.isArray(data) && data.length > 0) {
+          const mapped = data.map(row => {
+            const title = row.title || row.name || 'Clothing Item';
+            const category = normalizeCategory(row.category);
+            const gender = normalizeGender(row.gender, category, title);
+            const price = Number(row.price) || 799;
+            const origPrice = Number(row.compare_at_price || row.compare_price) || (price + 500);
+            const metrics = buildReviewMetrics(row.id || title);
+            const imgs = Array.isArray(row.images) && row.images.length > 0
+              ? row.images
+              : (row.image_url ? [row.image_url] : ['https://placehold.co/600x750/EFECE6/1A1918?text=Clothing+Item']);
+
             return {
               id: row.id,
-              name: row.title,
-              category: row.category || 'Jackets',
-              gender: inferGenderForProduct(row.category, row.title),
-              price: Number(row.price) || 799,
-              originalPrice: Number(row.compare_at_price) || Number(row.price) + 500,
+              name: title,
+              category,
+              gender,
+              price,
+              originalPrice: origPrice,
               badge: row.badge || 'Winter Pick',
-              rating: metrics.rating,
-              reviewsCount: metrics.reviewsCount,
-              positiveReviews: metrics.positiveReviews,
-              images: Array.isArray(row.images) && row.images.length > 0
-                ? row.images
-                : ['https://placehold.co/600x750/EFECE6/1A1918?text=Clothing+Item'],
+              rating: row.rating ? Number(row.rating).toFixed(1) : metrics.rating,
+              reviewsCount: Number(row.review_count) || metrics.reviewsCount,
+              positiveReviews: Array.isArray(row.reviews) && row.reviews.length >= 4 ? row.reviews : metrics.positiveReviews,
+              images: imgs,
               fallback: 'https://placehold.co/600x750/EFECE6/1A1918?text=Clothing+Item',
               sizes: Array.isArray(row.sizes) && row.sizes.length > 0 ? row.sizes : ['S', 'M', 'L', 'XL'],
               specs: Array.isArray(row.specs) && row.specs.length > 0
                 ? row.specs
-                : ['Quality fabric construction', 'Comfortable fit', 'Easy everyday care'],
+                : (row.description ? [row.description] : ['Quality fabric build', 'Comfortable everyday fit', 'Easy care finish']),
               isDbItem: true
             };
           });
 
-          PRODUCTS = [...dbMapped, ...FALLBACK_PRODUCTS];
-          if (sourceBadge) sourceBadge.textContent = `Live Catalog (${dbMapped.length} DB)`;
+          PRODUCTS = [...mapped, ...FALLBACK_PRODUCTS];
+          if (badgeEl) badgeEl.textContent = `Live Catalog (${mapped.length} DB)`;
         } else {
           PRODUCTS = [...FALLBACK_PRODUCTS];
-          if (sourceBadge) sourceBadge.textContent = 'Storefront Ready';
+          if (badgeEl) badgeEl.textContent = 'Catalog Ready';
         }
       } catch (err) {
         console.error('loadProductsFromSupabase error:', err);
         PRODUCTS = [...FALLBACK_PRODUCTS];
-        if (sourceBadge) sourceBadge.textContent = 'Storefront Ready';
+        if (badgeEl) badgeEl.textContent = 'Catalog Ready';
+        showToast(formatErrorMessage(err, 'Could not refresh live products.'));
       }
 
+      applyLocalProductAdjustments();
       renderProducts();
     }
 
@@ -1182,8 +1133,8 @@
         if (error) throw error;
         if (data) {
           state.storeSettings = {
-            upiId: (data.upi_id && data.upi_id.trim()) ? data.upi_id.trim() : 'nordicthreads@upi',
-            merchantName: (data.merchant_name && data.merchant_name.trim()) ? data.merchant_name.trim() : 'Nordic Threads'
+            upiId: (data.upi_id && String(data.upi_id).trim()) || 'nordicthreads@upi',
+            merchantName: (data.merchant_name && String(data.merchant_name).trim()) || 'Nordic Threads'
           };
         }
       } catch (err) {
@@ -1192,10 +1143,14 @@
     }
 
     async function loadOrdersFromSupabase() {
+      const errBox = document.getElementById('accountErrorMsg');
+      if (errBox) errBox.classList.add('hidden');
+
       if (!supabaseClient || !state.currentUser) {
         state.orders = [];
         return;
       }
+
       try {
         let query = supabaseClient
           .from('orders')
@@ -1209,40 +1164,52 @@
         const { data, error } = await query;
         if (error) throw error;
 
-        state.orders = (data || []).map(row => ({
-          id: row.id,
-          userId: row.user_id,
-          customerName: row.customer_name,
-          phone: row.customer_phone,
-          address: row.shipping_address,
-          date: row.created_at
-            ? new Date(row.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
-            : 'Recent',
-          items: Array.isArray(row.items) ? row.items : [],
-          total: Number(row.total_amount) || 0,
-          paymentMethod: row.payment_method === 'cod' ? 'Cash on Delivery' : 'UPI QR + UTR',
-          utr: row.utr_number || null,
-          rawStatus: row.status,
-          statusLabel: row.status === 'confirmed'
-            ? 'Confirmed by Admin'
-            : (row.status === 'cancelled' ? 'Cancelled' : 'Pending Admin Approval')
-        }));
+        state.orders = (data || []).map(row => {
+          const rawSt = String(row.status || 'pending_admin').toLowerCase();
+          const isConfirmed = rawSt === 'confirmed' || rawSt === 'verified';
+          const isCancelled = rawSt === 'cancelled';
+          return {
+            id: row.id,
+            userId: row.user_id,
+            customerName: row.customer_name,
+            phone: row.customer_phone || row.mobile || '',
+            address: row.shipping_address || [row.address, row.city, row.pincode].filter(Boolean).join(', '),
+            date: row.created_at
+              ? new Date(row.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+              : 'Recent',
+            items: Array.isArray(row.items) ? row.items : [],
+            total: Number(row.total_amount ?? row.total) || 0,
+            paymentMethod: row.payment_method === 'cod' ? 'Cash on Delivery' : 'UPI QR + UTR',
+            utr: row.utr_number || null,
+            rawStatus: isConfirmed ? 'confirmed' : (isCancelled ? 'cancelled' : 'pending_admin'),
+            statusLabel: isConfirmed
+              ? 'Confirmed by Admin'
+              : (isCancelled ? 'Cancelled' : 'Pending Admin Verification')
+          };
+        });
 
+        renderAccountOrders();
         if (isCurrentUserAdmin()) {
           renderAdminOrders();
         }
       } catch (err) {
         console.error('loadOrdersFromSupabase error:', err);
+        if (errBox) {
+          errBox.textContent = formatErrorMessage(err, 'Unable to load orders.');
+          errBox.classList.remove('hidden');
+        }
       }
     }
 
+    // =====================================================================
     // 7. CATEGORY TABS, FILTERS & PRODUCT GRID RENDERING
+    // =====================================================================
     function renderCategoryTabs() {
       const container = document.getElementById('categoryTabs');
       container.innerHTML = CATEGORIES.map(cat => {
         const active = state.selectedCategory === cat;
         return `
-          <button onclick="filterByCategory('${cat}')"
+          <button type="button" onclick="filterByCategory('${cat}')"
                   class="px-4 py-2 rounded-2xl text-xs font-semibold whitespace-nowrap transition shrink-0 ${
                     active ? 'bg-charcoal text-stoneBg shadow-2xs' : 'bg-warmSand text-stone-700 hover:bg-stone-200'
                   }">
@@ -1260,18 +1227,17 @@
 
     function setGenderFilter(gender) {
       state.selectedGender = gender;
-      const buttons = {
+      const btnMap = {
         All: document.getElementById('filterGenderAll'),
         Men: document.getElementById('filterGenderMen'),
-        Women: document.getElementById('filterGenderWomen')
+        Women: document.getElementById('filterGenderWomen'),
+        Unisex: document.getElementById('filterGenderUnisex')
       };
-      Object.entries(buttons).forEach(([key, btn]) => {
+      Object.entries(btnMap).forEach(([key, btn]) => {
         if (!btn) return;
-        if (key === gender) {
-          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-charcoal text-stoneBg transition';
-        } else {
-          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-warmSand text-stone-700 hover:bg-stone-200 transition';
-        }
+        btn.className = key === gender
+          ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-charcoal text-stoneBg transition'
+          : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-warmSand text-stone-700 hover:bg-stone-200 transition';
       });
       renderProducts();
     }
@@ -1310,7 +1276,7 @@
     }
 
     function getPriorityRank(product) {
-      return WINTER_PRIORITY_RANK[product.category] || 99;
+      return WINTER_PRIORITY_RANK[normalizeCategory(product.category)] || 99;
     }
 
     function renderProducts() {
@@ -1318,14 +1284,15 @@
       const priceRange = (document.getElementById('priceRangeSelect') && document.getElementById('priceRangeSelect').value) || 'all';
 
       let filtered = PRODUCTS.filter(p => {
-        const catOk = state.selectedCategory === 'All' || p.category === state.selectedCategory;
+        const normCat = normalizeCategory(p.category);
+        const catOk = state.selectedCategory === 'All' || normCat === state.selectedCategory;
         const genderOk = matchesGenderFilter(p, state.selectedGender);
         const priceOk = matchesPriceRange(p.price, priceRange);
         const specsText = (p.specs || []).join(' ').toLowerCase();
         const searchOk =
           !state.searchQuery ||
           p.name.toLowerCase().includes(state.searchQuery) ||
-          p.category.toLowerCase().includes(state.searchQuery) ||
+          normCat.toLowerCase().includes(state.searchQuery) ||
           specsText.includes(state.searchQuery);
         return catOk && genderOk && priceOk && searchOk;
       });
@@ -1358,7 +1325,7 @@
         const isWishlisted = state.wishlist.includes(product.id);
         const sizes = product.sizes || ['S', 'M', 'L', 'XL'];
         const currentSize = state.selectedSizes[product.id] || sizes[1] || sizes[0] || 'M';
-        const discountPct = Math.max(5, Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100));
+        const discountPct = Math.max(5, Math.round(((product.originalPrice - product.price) / Math.max(1, product.originalPrice)) * 100));
         const imgs = product.images && product.images.length > 0 ? product.images : [product.fallback];
         const imgIdx = state.activeImageIndex[product.id] || 0;
         const activeImg = imgs[imgIdx] || imgs[0];
@@ -1375,23 +1342,23 @@
                 ${product.badge}
               </span>
 
-              <button onclick="toggleWishlist('${product.id}')" aria-label="Wishlist"
+              <button type="button" onclick="toggleWishlist('${product.id}')" aria-label="Wishlist"
                       class="absolute top-3 right-3 w-9 h-9 rounded-full bg-stoneBg/95 flex items-center justify-center shadow-xs">
                 <i data-lucide="heart" class="w-4 h-4 ${isWishlisted ? 'fill-terracotta text-terracotta' : 'text-charcoal'}"></i>
               </button>
 
               ${imgs.length > 1 ? `
-                <button onclick="cycleProductImage('${product.id}', -1, event)" aria-label="Previous Photo"
+                <button type="button" onclick="cycleProductImage('${product.id}', -1, event)" aria-label="Previous Photo"
                         class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-stoneBg/90 text-charcoal flex items-center justify-center shadow-xs">
                   <i data-lucide="chevron-left" class="w-4 h-4"></i>
                 </button>
-                <button onclick="cycleProductImage('${product.id}', 1, event)" aria-label="Next Photo"
+                <button type="button" onclick="cycleProductImage('${product.id}', 1, event)" aria-label="Next Photo"
                         class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-stoneBg/90 text-charcoal flex items-center justify-center shadow-xs">
                   <i data-lucide="chevron-right" class="w-4 h-4"></i>
                 </button>
               ` : ''}
 
-              <button onclick="openQuickView('${product.id}')"
+              <button type="button" onclick="openQuickView('${product.id}')"
                       class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-stoneBg/95 text-charcoal text-[11px] font-semibold shadow-xs">
                 Quick View &amp; Reviews
               </button>
@@ -1400,8 +1367,8 @@
             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
               <div>
                 <div class="flex items-center justify-between text-[11px] text-stone-500">
-                  <span class="font-medium">${product.category}</span>
-                  <span class="font-semibold text-charcoal">★ ${product.rating} (${product.reviewsCount} reviews)</span>
+                  <span class="font-medium">${normalizeCategory(product.category)} • ${normalizeGender(product.gender)}</span>
+                  <span class="font-semibold text-charcoal">★ ${product.rating} (${product.reviewsCount})</span>
                 </div>
 
                 <h3 onclick="openQuickView('${product.id}')"
@@ -1424,7 +1391,6 @@
                   `).join('')}
                 </ul>
 
-                <!-- Customer Reviews on Card -->
                 <div class="mt-2.5 pt-2 border-t border-stone-100 space-y-1">
                   <div class="flex items-center justify-between text-[10px] text-stone-500">
                     <span class="font-medium">Customer Reviews</span>
@@ -1432,7 +1398,7 @@
                   </div>
                   ${cardReviews.map(rev => `
                     <p class="text-[11px] text-stone-600 line-clamp-1">
-                      <span class="text-amber-500 font-semibold">${'★'.repeat(rev.rating)}</span>
+                      <span class="text-amber-500 font-semibold">${'★'.repeat(rev.rating || 5)}</span>
                       <strong class="text-charcoal">${rev.user}:</strong> ${rev.comment}
                     </p>
                   `).join('')}
@@ -1444,7 +1410,7 @@
                   <span class="text-[11px] text-stone-500 font-medium">Size</span>
                   <div class="flex gap-1">
                     ${sizes.map(sz => `
-                      <button onclick="selectSize('${product.id}', '${sz}')"
+                      <button type="button" onclick="selectSize('${product.id}', '${sz}')"
                               class="w-7 h-7 rounded-lg text-xs font-semibold ${
                                 currentSize === sz ? 'bg-charcoal text-stoneBg' : 'bg-warmSand text-stone-700'
                               }">
@@ -1454,7 +1420,7 @@
                   </div>
                 </div>
 
-                <button onclick="addToCart('${product.id}')"
+                <button type="button" onclick="addToCart('${product.id}')"
                         class="w-full py-2.5 rounded-xl bg-charcoal text-stoneBg text-xs font-semibold hover:bg-espresso transition flex items-center justify-center gap-1.5">
                   <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
                   <span>Add to Bag</span>
@@ -1468,7 +1434,9 @@
       lucide.createIcons();
     }
 
-    // 8. QUICK VIEW MODAL (GALLERY + 5-LINE SPECS + 4-5 POSITIVE REVIEWS)
+    // =====================================================================
+    // 8. QUICK VIEW MODAL
+    // =====================================================================
     function setQuickViewMainImage(src, btnEl) {
       const main = document.getElementById('qvMainImage');
       if (main) main.src = src;
@@ -1549,7 +1517,7 @@
             `).join('')}
           </div>
 
-          <button onclick="addToCart('${p.id}', '${currentSize}'); closeQuickView()"
+          <button type="button" onclick="addToCart('${p.id}', '${currentSize}'); closeQuickView()"
                   class="w-full py-3 rounded-2xl bg-charcoal text-stoneBg text-xs sm:text-sm font-semibold hover:bg-espresso transition">
             Add Size ${currentSize} to Bag — ${formatINR(p.price)}
           </button>
@@ -1563,7 +1531,9 @@
       document.getElementById('quickViewModal').classList.add('hidden');
     }
 
-    // 9. CART, WINTER10 PROMO & WISHLIST LOGIC
+    // =====================================================================
+    // 9. CART, WINTER10 PROMO & WISHLIST
+    // =====================================================================
     function addToCart(productId, customSize = null) {
       const product = PRODUCTS.find(p => p.id === productId);
       if (!product) return;
@@ -1608,7 +1578,7 @@
       const hasWinter10 = subtotal > 0 && state.appliedPromo === 'WINTER10';
       const discount = hasWinter10 ? Math.round(subtotal * 0.10) : 0;
       const discountedSubtotal = Math.max(0, subtotal - discount);
-      const shipping = subtotal === 0 ? 0 : (discountedSubtotal >= 599 ? 0 : 79);
+      const shipping = subtotal === 0 ? 0 : (discountedSubtotal >= 599 ? 0 : 69);
       const total = discountedSubtotal + shipping;
       return { subtotal, discount, discountedSubtotal, shipping, total, hasWinter10 };
     }
@@ -1626,7 +1596,7 @@
         updateCartUI();
         showToast('WINTER10 applied — 10% discount active!');
       } else {
-        showToast('Invalid code. Try WINTER10 for 10% off.');
+        showToast('Invalid promo code. Use WINTER10 for 10% off.');
       }
     }
 
@@ -1651,8 +1621,8 @@
         container.innerHTML = `
           <div class="text-center py-12 space-y-3">
             <p class="font-serif text-xl font-bold text-charcoal">Your shopping bag is empty</p>
-            <p class="text-xs text-stone-500">Add winter layers, shirts, t-shirts, or pants to begin.</p>
-            <button onclick="toggleCartDrawer(false)" class="px-5 py-2.5 rounded-xl bg-charcoal text-stoneBg text-xs font-semibold">
+            <p class="text-xs text-stone-500">Add winter wear, shirts, t-shirts, pants, shoes, or ethnic wear.</p>
+            <button type="button" onclick="toggleCartDrawer(false)" class="px-5 py-2.5 rounded-xl bg-charcoal text-stoneBg text-xs font-semibold">
               Browse Catalog
             </button>
           </div>
@@ -1668,13 +1638,13 @@
               <p class="text-[11px] text-stone-500">Size: <strong>${item.size}</strong> • ${formatINR(item.price)} each</p>
               <div class="flex items-center justify-between mt-2">
                 <div class="flex items-center gap-1.5 bg-warmSand rounded-xl p-1">
-                  <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-white text-xs font-bold flex items-center justify-center">−</button>
+                  <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-white text-xs font-bold flex items-center justify-center">−</button>
                   <span class="text-xs font-semibold px-1.5">${item.qty}</span>
-                  <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-white text-xs font-bold flex items-center justify-center">+</button>
+                  <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-white text-xs font-bold flex items-center justify-center">+</button>
                 </div>
                 <div class="flex items-center gap-2">
                   <span class="text-xs font-bold text-charcoal">${formatINR(item.price * item.qty)}</span>
-                  <button onclick="removeCartItem(${idx})" class="text-[11px] text-red-600 hover:underline">Remove</button>
+                  <button type="button" onclick="removeCartItem(${idx})" class="text-[11px] text-red-600 hover:underline">Remove</button>
                 </div>
               </div>
             </div>
@@ -1718,8 +1688,8 @@
       const pct = Math.min(100, Math.round((discountedSubtotal / 599) * 100));
       document.getElementById('shippingProgressBar').style.width = `${pct}%`;
       document.getElementById('shippingProgressText').textContent = discountedSubtotal >= 599
-        ? '🎉 FREE Express Shipping Unlocked!'
-        : `Add ${formatINR(599 - discountedSubtotal)} more for FREE Shipping`;
+        ? '🎉 FREE Shipping Unlocked (₹599+)'
+        : `Add ${formatINR(599 - discountedSubtotal)} more for FREE Shipping (₹69 below ₹599)`;
 
       lucide.createIcons();
     }
@@ -1773,8 +1743,8 @@
               <h4 class="font-serif text-sm font-bold text-charcoal truncate">${p.name}</h4>
               <p class="text-xs font-bold text-terracotta">${formatINR(p.price)}</p>
               <div class="flex gap-2 mt-1.5">
-                <button onclick="addToCart('${p.id}'); closeWishlistModal()" class="px-3 py-1 rounded-lg bg-charcoal text-stoneBg text-[11px] font-semibold">Move to Bag</button>
-                <button onclick="toggleWishlist('${p.id}'); openWishlistModal()" class="px-2.5 py-1 rounded-lg bg-warmSand text-stone-600 text-[11px]">Remove</button>
+                <button type="button" onclick="addToCart('${p.id}'); closeWishlistModal()" class="px-3 py-1 rounded-lg bg-charcoal text-stoneBg text-[11px] font-semibold">Move to Bag</button>
+                <button type="button" onclick="toggleWishlist('${p.id}'); openWishlistModal()" class="px-2.5 py-1 rounded-lg bg-warmSand text-stone-600 text-[11px]">Remove</button>
               </div>
             </div>
           </div>
@@ -1788,12 +1758,15 @@
       document.getElementById('wishlistModal').classList.add('hidden');
     }
 
-    // 10. CUSTOMER AUTHENTICATION (REAL SUPABASE AUTH)
+    // =====================================================================
+    // 10. CUSTOMER AUTHENTICATION (SIGN IN / SIGN UP / MY ORDERS)
+    // =====================================================================
     let authMode = 'login';
 
     function openAuthModal(mode = 'login') {
       switchAuthMode(mode);
       document.getElementById('authErrorMsg').classList.add('hidden');
+      document.getElementById('authInfoMsg').classList.add('hidden');
       document.getElementById('authModal').classList.remove('hidden');
       lucide.createIcons();
     }
@@ -1808,7 +1781,7 @@
       document.getElementById('registerNameField').classList.toggle('hidden', !isReg);
       document.getElementById('authName').required = isReg;
       document.getElementById('authModalTitle').textContent = isReg ? 'Create Account' : 'Welcome Back';
-      document.getElementById('authSubmitBtn').textContent = isReg ? 'Create Account' : 'Sign In';
+      document.getElementById('authSubmitBtn').textContent = isReg ? 'Sign Up' : 'Sign In';
 
       const loginBtn = document.getElementById('tabLoginBtn');
       const regBtn = document.getElementById('tabRegisterBtn');
@@ -1842,17 +1815,20 @@
       const password = document.getElementById('authPassword').value;
       const name = document.getElementById('authName').value.trim();
       const errBox = document.getElementById('authErrorMsg');
+      const infoBox = document.getElementById('authInfoMsg');
       const btn = document.getElementById('authSubmitBtn');
 
+      errBox.classList.add('hidden');
+      infoBox.classList.add('hidden');
+
       if (!supabaseClient) {
-        errBox.textContent = 'Supabase client unavailable.';
+        errBox.textContent = 'Supabase client could not initialize.';
         errBox.classList.remove('hidden');
         return;
       }
 
-      errBox.classList.add('hidden');
       btn.disabled = true;
-      btn.textContent = authMode === 'register' ? 'Creating Account...' : 'Signing In...';
+      btn.textContent = authMode === 'register' ? 'Signing Up...' : 'Signing In...';
 
       try {
         if (authMode === 'register') {
@@ -1869,10 +1845,10 @@
             await loadOrdersFromSupabase();
             closeAuthModal();
             document.getElementById('authForm').reset();
-            showToast(`Welcome, ${state.currentUser.name}!`);
+            showToast(`Account created — welcome, ${state.currentUser.name}!`);
           } else {
-            errBox.textContent = 'Account created! Please check your email to confirm your account.';
-            errBox.classList.remove('hidden');
+            infoBox.textContent = 'Sign up successful! Check your email to confirm your account, then sign in.';
+            infoBox.classList.remove('hidden');
           }
         } else {
           const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
@@ -1886,25 +1862,30 @@
           showToast(`Signed in as ${state.currentUser.name}`);
         }
       } catch (err) {
-        errBox.textContent = (err && err.message) ? err.message : 'Authentication failed.';
+        console.error('handleAuthSubmit error:', err);
+        errBox.textContent = formatErrorMessage(err, 'Authentication failed.');
         errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.textContent = authMode === 'register' ? 'Create Account' : 'Sign In';
+        btn.textContent = authMode === 'register' ? 'Sign Up' : 'Sign In';
       }
     }
 
     async function logoutUser() {
       try {
-        if (supabaseClient) await supabaseClient.auth.signOut();
+        if (supabaseClient) {
+          const { error } = await supabaseClient.auth.signOut();
+          if (error) throw error;
+        }
+        state.currentUser = null;
+        state.orders = [];
+        updateAuthUI();
+        closeAccountModal();
+        showToast('Signed out.');
       } catch (err) {
-        console.error('Sign out error:', err);
+        console.error('logoutUser error:', err);
+        showToast(formatErrorMessage(err, 'Could not sign out.'));
       }
-      state.currentUser = null;
-      state.orders = [];
-      updateAuthUI();
-      closeAccountModal();
-      showToast('Signed out.');
     }
 
     function updateAuthUI() {
@@ -1913,13 +1894,12 @@
       const footerLink = document.getElementById('footerAccountLink');
 
       if (state.currentUser) {
-        const first = state.currentUser.name.split(' ')[0];
-        headerLabel.textContent = first;
-        if (heroBtn) heroBtn.textContent = 'Track My Orders';
-        if (footerLink) footerLink.textContent = 'My Account & Orders';
+        headerLabel.textContent = state.currentUser.name.split(' ')[0];
+        if (heroBtn) heroBtn.textContent = 'My Orders';
+        if (footerLink) footerLink.textContent = 'My Orders & Account';
       } else {
         headerLabel.textContent = 'Sign In';
-        if (heroBtn) heroBtn.textContent = 'Sign In / Track Orders';
+        if (heroBtn) heroBtn.textContent = 'Sign In / My Orders';
         if (footerLink) footerLink.textContent = 'Sign In / Register';
       }
     }
@@ -1940,11 +1920,12 @@
       openAccountModal();
     }
 
-    function openAccountModal() {
+    async function openAccountModal() {
       const accModal = document.getElementById('accountModal');
       if (!accModal) return;
       document.getElementById('accUserName').textContent = state.currentUser ? state.currentUser.name : 'Member';
       document.getElementById('accUserEmail').textContent = state.currentUser ? state.currentUser.email : '';
+      await loadOrdersFromSupabase();
       renderAccountOrders();
       accModal.classList.remove('hidden');
       lucide.createIcons();
@@ -1981,13 +1962,9 @@
       `).join('');
     }
 
-    // 11. CHECKOUT FLOW (FREE SHIPPING ₹599 + PIN CODE COD AVAILABILITY)
-    function isCodAvailableForPin(pinStr) {
-      const clean = String(pinStr || '').replace(/\D/g, '');
-      if (clean.length === 0) return { checked: false, available: true, pin: '' };
-      return { checked: true, available: false, pin: clean };
-    }
-
+    // =====================================================================
+    // 11. CHECKOUT FLOW (PIN CODE COD MESSAGE + UPI QR + UTR)
+    // =====================================================================
     function syncCodAvailabilityByPin() {
       const pinInput = document.getElementById('chkPin');
       const statusMsg = document.getElementById('codPinStatusMsg');
@@ -1997,43 +1974,36 @@
       const codLockTag = document.getElementById('codLockTag');
       const codNote = document.getElementById('codEligibilityNote');
 
-      if (!pinInput || !statusMsg || !codRadio || !upiRadio) return true;
+      if (!pinInput || !statusMsg || !codRadio || !upiRadio) return;
 
-      const digitsOnly = pinInput.value.trim().replace(/\D/g, '');
-      const result = isCodAvailableForPin(digitsOnly);
-
-      if (!result.checked) {
+      const digits = pinInput.value.trim().replace(/\D/g, '');
+      if (digits.length === 0) {
         statusMsg.classList.add('hidden');
         statusMsg.textContent = '';
         codRadio.disabled = false;
         codLabel.classList.remove('opacity-50', 'cursor-not-allowed');
-        codLockTag.textContent = 'Available';
-        codLockTag.className = 'text-[10px] text-emerald-700 font-medium block';
-        codNote.textContent = 'COD available (enter PIN to verify area)';
-        return true;
+        codLockTag.textContent = 'PIN Check';
+        codLockTag.className = 'text-[10px] text-stone-500 font-medium block';
+        codNote.textContent = 'Enter PIN code to check COD';
+        return;
       }
 
       statusMsg.classList.remove('hidden');
       statusMsg.textContent = 'COD not available in your area';
       statusMsg.className = 'text-[11px] mt-1 font-semibold text-red-600';
-      if (codRadio.checked) {
-        upiRadio.checked = true;
-      }
+      if (codRadio.checked) upiRadio.checked = true;
       codRadio.disabled = true;
       codLabel.classList.add('opacity-50', 'cursor-not-allowed');
-      codLockTag.textContent = 'Not available';
+      codLockTag.textContent = 'Unavailable';
       codLockTag.className = 'text-[10px] text-red-600 font-semibold block';
       codNote.textContent = 'COD not available in your area';
       togglePaymentBox();
-      return false;
     }
 
     function handlePinCodeInput(val) {
       const clean = String(val || '').replace(/\D/g, '').slice(0, 6);
       const pinInput = document.getElementById('chkPin');
-      if (pinInput && pinInput.value !== clean) {
-        pinInput.value = clean;
-      }
+      if (pinInput && pinInput.value !== clean) pinInput.value = clean;
       syncCodAvailabilityByPin();
     }
 
@@ -2042,11 +2012,12 @@
 
       if (!state.currentUser) {
         toggleCartDrawer(false);
-        showToast('Please sign in to complete checkout.');
+        showToast('Please sign in to proceed with checkout.');
         openAuthModal('login');
         return;
       }
 
+      document.getElementById('checkoutErrorMsg').classList.add('hidden');
       toggleCartDrawer(false);
       await loadStoreSettingsFromSupabase();
 
@@ -2075,7 +2046,6 @@
       if (codRadio && codRadio.disabled && codRadio.checked) {
         document.getElementById('payUpiRadio').checked = true;
       }
-
       const isUpi = document.getElementById('payUpiRadio').checked;
       const qrBox = document.getElementById('upiQrSection');
       const utrInp = document.getElementById('chkUtrNumber');
@@ -2104,26 +2074,28 @@
 
     async function placeOrder(e) {
       e.preventDefault();
+      const errBox = document.getElementById('checkoutErrorMsg');
+      errBox.classList.add('hidden');
 
       if (!supabaseClient || !state.currentUser) {
-        showToast('Please sign in first.');
-        closeCheckoutModal();
-        openAuthModal('login');
+        errBox.textContent = 'Please sign in before placing an order.';
+        errBox.classList.remove('hidden');
         return;
       }
 
-      const { total } = getCartTotals();
+      const pinVal = document.getElementById('chkPin').value.trim();
       const paymentCode = document.querySelector('input[name="paymentMethod"]:checked').value;
-      const pinCheck = isCodAvailableForPin(document.getElementById('chkPin').value);
 
-      if (paymentCode === 'cod' && pinCheck.checked && !pinCheck.available) {
-        showToast(`COD not available in your area (${pinCheck.pin}). Please select UPI QR Scan.`);
+      if (paymentCode === 'cod' && pinVal.length > 0) {
+        errBox.textContent = 'COD not available in your area. Please pay via UPI QR.';
+        errBox.classList.remove('hidden');
         return;
       }
 
       const utrVal = document.getElementById('chkUtrNumber').value.trim();
       if (paymentCode === 'upi_qr' && utrVal.length < 6) {
-        showToast('Please enter a valid UPI UTR / Transaction ID.');
+        errBox.textContent = 'Please enter a valid UPI Transaction / UTR ID (at least 6 characters).';
+        errBox.classList.remove('hidden');
         return;
       }
 
@@ -2132,7 +2104,8 @@
       submitBtn.textContent = 'Submitting Order...';
 
       try {
-        const address = `${document.getElementById('chkAddress').value.trim()}, ${document.getElementById('chkCity').value.trim()} - ${document.getElementById('chkPin').value.trim()}`;
+        const { subtotal, discount, shipping, total } = getCartTotals();
+        const addressText = `${document.getElementById('chkAddress').value.trim()}, ${document.getElementById('chkCity').value.trim()} - ${pinVal}`;
 
         const { data, error } = await supabaseClient
           .from('orders')
@@ -2140,7 +2113,7 @@
             user_id: state.currentUser.id,
             customer_name: document.getElementById('chkName').value.trim(),
             customer_phone: document.getElementById('chkPhone').value.trim(),
-            shipping_address: address,
+            shipping_address: addressText,
             items: state.cart,
             total_amount: total,
             payment_method: paymentCode,
@@ -2160,17 +2133,20 @@
         await loadOrdersFromSupabase();
 
         const shortId = data && data.id ? String(data.id).slice(0, 8) : 'ORDER';
-        showToast(`Order #${shortId} submitted! Pending Admin Approval.`);
+        showToast(`Order #${shortId} submitted! Pending Admin Verification.`);
       } catch (err) {
         console.error('placeOrder error:', err);
-        showToast(err.message || 'Could not place order.');
+        errBox.textContent = formatErrorMessage(err, 'Could not submit order.');
+        errBox.classList.remove('hidden');
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Submit Order';
       }
     }
 
-    // 12. OWNER ADMIN PANEL (STRICT UID VERIFICATION: ADMIN_UID)
+    // =====================================================================
+    // 12. OWNER ADMIN PANEL (STRICT UID CHECK + CRUD + UPI SETTINGS)
+    // =====================================================================
     function syncAdminGateView() {
       const gate = document.getElementById('adminLoginGate');
       const dash = document.getElementById('adminDashboard');
@@ -2184,10 +2160,10 @@
         gate.classList.remove('hidden');
         dash.classList.add('hidden');
         if (state.currentUser) {
-          desc.textContent = `Signed in as ${state.currentUser.email} (Not Owner Admin). Sign in with the Owner Admin account to continue.`;
-          if (emailInput) emailInput.value = state.currentUser.email;
+          desc.textContent = `Signed in as ${state.currentUser.email} (Unauthorized UID). Sign in with Owner Admin credentials to unlock.`;
+          if (emailInput) emailInput.value = 'ajeetgurjarraseri90@gmail.com';
         } else {
-          desc.textContent = 'Sign in with your verified Owner Admin account to manage products, UPI settings, and orders.';
+          desc.textContent = 'Sign in with the verified Owner Admin account (ajeetgurjarraseri90@gmail.com) to manage catalog, orders, and UPI settings.';
         }
       }
     }
@@ -2221,13 +2197,14 @@
       const errBox = document.getElementById('adminPassError');
       const btn = document.getElementById('adminUnlockBtn');
 
+      errBox.classList.add('hidden');
+
       if (!supabaseClient) {
-        errBox.textContent = 'Supabase client unavailable.';
+        errBox.textContent = 'Supabase client could not initialize.';
         errBox.classList.remove('hidden');
         return;
       }
 
-      errBox.classList.add('hidden');
       btn.disabled = true;
       btn.textContent = 'Verifying Admin...';
 
@@ -2238,11 +2215,11 @@
         if (!data.user || data.user.id !== ADMIN_UID) {
           try {
             await supabaseClient.auth.signOut();
-          } catch (_outErr) {}
+          } catch (_signOutErr) {}
           state.currentUser = null;
           state.orders = [];
           updateAuthUI();
-          errBox.textContent = 'Access Denied: Only the verified Owner Admin account can unlock this panel.';
+          errBox.textContent = 'Access denied: Account UID does not match the Owner Admin UID.';
           errBox.classList.remove('hidden');
           return;
         }
@@ -2251,9 +2228,10 @@
         updateAuthUI();
         document.getElementById('adminPassInput').value = '';
         await openAdminModal();
-        showToast('Owner Admin Dashboard Unlocked!');
+        showToast('Owner Admin Dashboard Unlocked');
       } catch (err) {
-        errBox.textContent = (err && err.message) ? err.message : 'Invalid admin login.';
+        console.error('unlockAdminPanel error:', err);
+        errBox.textContent = formatErrorMessage(err, 'Admin login failed.');
         errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
@@ -2294,14 +2272,14 @@
       }
 
       container.innerHTML = state.orders.map(ord => {
-        const isPending = ord.rawStatus === 'pending_admin';
         const isConfirmed = ord.rawStatus === 'confirmed';
+        const isCancelled = ord.rawStatus === 'cancelled';
         const badgeCls = isConfirmed
           ? 'bg-emerald-100 text-emerald-800'
-          : (ord.rawStatus === 'cancelled' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800');
+          : (isCancelled ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800');
 
         return `
-          <div class="p-3.5 rounded-2xl bg-white border ${isPending ? 'border-amber-300' : 'border-stone-200'} space-y-2">
+          <div class="p-3.5 rounded-2xl bg-white border ${!isConfirmed && !isCancelled ? 'border-amber-300' : 'border-stone-200'} space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="font-bold text-xs text-charcoal">#${String(ord.id).slice(0, 8)}</span>
@@ -2319,15 +2297,15 @@
 
             <div class="flex gap-2 pt-1">
               ${!isConfirmed ? `
-                <button onclick="adminUpdateOrderStatus('${ord.id}', 'confirmed')"
+                <button type="button" onclick="adminUpdateOrderStatus('${ord.id}', 'confirmed')"
                         class="flex-1 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition">
                   ✓ Confirm Order
                 </button>
               ` : `
                 <span class="flex-1 py-2 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-semibold text-center">✓ Confirmed</span>
               `}
-              ${ord.rawStatus !== 'cancelled' ? `
-                <button onclick="adminUpdateOrderStatus('${ord.id}', 'cancelled')"
+              ${!isCancelled ? `
+                <button type="button" onclick="adminUpdateOrderStatus('${ord.id}', 'cancelled')"
                         class="px-3.5 py-2 rounded-xl bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100 transition">
                   Cancel
                 </button>
@@ -2348,30 +2326,28 @@
           .from('orders')
           .update({ status: nextStatus })
           .eq('id', orderId);
-
         if (error) throw error;
         await loadOrdersFromSupabase();
-        showToast(`Order #${String(orderId).slice(0, 8)} updated to ${nextStatus}.`);
+        showToast(`Order #${String(orderId).slice(0, 8)} marked ${nextStatus}.`);
       } catch (err) {
         console.error('adminUpdateOrderStatus error:', err);
-        showToast(err.message || 'Failed to update order.');
+        showToast(formatErrorMessage(err, 'Failed to update order status.'));
       }
     }
 
-    // Image Compression & Storage Upload (Up to 4 Images -> product-images bucket)
     let pendingGalleryFiles = [];
 
     function compressImageToBlob(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onerror = () => reject(new Error('Could not read file.'));
+        reader.onerror = () => reject(new Error('Could not read selected image.'));
         reader.onload = (ev) => {
           const img = new Image();
-          img.onerror = () => reject(new Error('Invalid image file.'));
+          img.onerror = () => reject(new Error('Unsupported image format.'));
           img.onload = () => {
             const canvas = document.createElement('canvas');
             const maxW = 900;
-            const scale = Math.min(1, maxW / img.width);
+            const scale = Math.min(1, maxW / Math.max(1, img.width));
             canvas.width = Math.max(1, Math.round(img.width * scale));
             canvas.height = Math.max(1, Math.round(img.height * scale));
             const ctx = canvas.getContext('2d');
@@ -2379,7 +2355,7 @@
             canvas.toBlob(blob => {
               if (!blob) reject(new Error('Image compression failed.'));
               else resolve(blob);
-            }, 'image/jpeg', 0.78);
+            }, 'image/jpeg', 0.8);
           };
           img.src = ev.target.result;
         };
@@ -2390,6 +2366,8 @@
     async function handleAdminGallerySelect(e) {
       const files = Array.from(e.target.files || []).slice(0, 4);
       const previewBox = document.getElementById('admGalleryPreview');
+      const errBox = document.getElementById('adminProductErrorMsg');
+      if (errBox) errBox.classList.add('hidden');
 
       if (files.length === 0) {
         pendingGalleryFiles = [];
@@ -2398,7 +2376,7 @@
       }
 
       previewBox.classList.remove('hidden');
-      previewBox.innerHTML = `<p class="col-span-4 text-[11px] text-stone-500 text-center py-2">Processing ${files.length} photo(s)...</p>`;
+      previewBox.innerHTML = `<p class="col-span-4 text-[11px] text-stone-500 text-center py-2">Preparing ${files.length} photo(s)...</p>`;
 
       try {
         const blobs = await Promise.all(files.map(f => compressImageToBlob(f)));
@@ -2415,31 +2393,42 @@
           </div>
         `).join('');
       } catch (err) {
+        console.error('handleAdminGallerySelect error:', err);
         pendingGalleryFiles = [];
         previewBox.classList.add('hidden');
-        showToast(err.message || 'Failed to process image.');
+        if (errBox) {
+          errBox.textContent = formatErrorMessage(err, 'Failed to process selected images.');
+          errBox.classList.remove('hidden');
+        }
       }
     }
 
     async function adminAddProduct(e) {
       e.preventDefault();
+      const errBox = document.getElementById('adminProductErrorMsg');
+      errBox.classList.add('hidden');
+
       if (!supabaseClient || !isCurrentUserAdmin()) {
-        showToast('Owner Admin access required.');
+        errBox.textContent = 'Owner Admin authentication is required to upload items.';
+        errBox.classList.remove('hidden');
         return;
       }
-      if (pendingGalleryFiles.length === 0) {
-        showToast('Please select 1 to 4 clothing photos.');
+
+      const fallbackUrl = (document.getElementById('admFallbackImageUrl').value || '').trim();
+      if (pendingGalleryFiles.length === 0 && !fallbackUrl) {
+        errBox.textContent = 'Please select up to 4 photos or provide a fallback image URL.';
+        errBox.classList.remove('hidden');
         return;
       }
 
       const btn = document.getElementById('admPublishBtn');
       btn.disabled = true;
-      btn.textContent = 'Uploading Photos & Saving...';
+      btn.textContent = 'Uploading & Publishing...';
 
       try {
         const title = document.getElementById('admProdName').value.trim();
-        const category = document.getElementById('admProdCat').value;
-        const gender = (document.getElementById('admProdGender') && document.getElementById('admProdGender').value) || 'All';
+        const category = normalizeCategory(document.getElementById('admProdCat').value);
+        const gender = normalizeGender(document.getElementById('admProdGender').value, category, title);
         const price = parseInt(document.getElementById('admProdPrice').value, 10);
         const compareAt = parseInt(document.getElementById('admProdMrp').value, 10);
         const badge = document.getElementById('admProdBadge').value;
@@ -2453,7 +2442,7 @@
           .filter(Boolean);
 
         const metrics = buildReviewMetrics(`${title}-${category}-${price}`);
-        const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 24) || 'clothing-item';
+        const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 24) || 'item';
         const uploadedUrls = [];
 
         for (let i = 0; i < pendingGalleryFiles.length; i++) {
@@ -2469,9 +2458,11 @@
           const { data: pubData } = supabaseClient.storage
             .from(STORAGE_BUCKET)
             .getPublicUrl(filePath);
-          if (pubData && pubData.publicUrl) {
-            uploadedUrls.push(pubData.publicUrl);
-          }
+          if (pubData && pubData.publicUrl) uploadedUrls.push(pubData.publicUrl);
+        }
+
+        if (uploadedUrls.length === 0 && fallbackUrl) {
+          uploadedUrls.push(fallbackUrl);
         }
 
         const { error: dbErr } = await supabaseClient
@@ -2496,14 +2487,12 @@
         e.target.reset();
 
         await loadProductsFromSupabase();
-        const newlyAdded = PRODUCTS.find(p => p.isDbItem && p.name === title);
-        if (newlyAdded) newlyAdded.gender = gender;
-        renderProducts();
         renderAdminProducts();
         showToast(`"${title}" published (${metrics.rating} ★ • ${metrics.reviewsCount} reviews)!`);
       } catch (err) {
         console.error('adminAddProduct error:', err);
-        showToast(err.message || 'Upload failed.');
+        errBox.textContent = formatErrorMessage(err, 'Failed to publish product.');
+        errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Publish Item to Storefront';
@@ -2517,7 +2506,7 @@
 
       const visibleProducts = PRODUCTS.filter(p => p.isDbItem || !hiddenIds.has(p.id));
       if (visibleProducts.length === 0) {
-        list.innerHTML = `<p class="text-xs text-stone-500 bg-white p-3.5 rounded-xl border border-stone-200">No products currently listed. Upload a new clothing item above.</p>`;
+        list.innerHTML = `<p class="text-xs text-stone-500 bg-white p-3.5 rounded-xl border border-stone-200">No items currently listed. Upload an item above.</p>`;
         return;
       }
 
@@ -2532,7 +2521,7 @@
               <img src="${(p.images && p.images[0]) || p.fallback}" onerror="this.src='${p.fallback}'" class="w-10 h-12 rounded-lg object-cover bg-warmSand shrink-0" />
               <div class="min-w-0">
                 <span class="font-bold text-charcoal block truncate">${p.name}</span>
-                <span class="text-stone-500">${p.category} • ${p.isDbItem ? 'DB Item' : 'Starter Item'} • ★ ${p.rating} (${p.reviewsCount})</span>
+                <span class="text-stone-500">${normalizeCategory(p.category)} • ${p.isDbItem ? 'DB Item' : 'Starter Item'} • ★ ${p.rating} (${p.reviewsCount})</span>
               </div>
             </div>
 
@@ -2542,11 +2531,11 @@
                      class="w-20 px-2 py-1.5 rounded-lg bg-stoneBg border border-stone-200 text-xs font-bold text-charcoal focus:outline-none focus:border-charcoal" />
               <button type="button" onclick="adminUpdateProductPrice('${encodeURIComponent(p.id)}')"
                       class="px-2.5 py-1.5 rounded-lg bg-charcoal text-stoneBg font-semibold hover:bg-espresso transition">
-                Save Price
+                Save
               </button>
               <button type="button" onclick="adminDeleteProduct('${encodeURIComponent(p.id)}')"
                       class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 font-semibold hover:bg-red-100 transition">
-                Remove
+                Delete
               </button>
             </div>
           </div>
@@ -2603,15 +2592,14 @@
           const priceOverrides = JSON.parse(localStorage.getItem('nt_price_overrides') || '{}');
           priceOverrides[productId] = nextPrice;
           localStorage.setItem('nt_price_overrides', JSON.stringify(priceOverrides));
+          applyLocalProductAdjustments();
+          renderProducts();
+          renderAdminProducts();
         }
-
-        applyLocalProductAdjustments();
-        renderProducts();
-        renderAdminProducts();
-        showToast(`Price updated to ${formatINR(nextPrice)} for "${target.name}"!`);
+        showToast(`Price updated to ${formatINR(nextPrice)} for "${target.name}".`);
       } catch (err) {
         console.error('adminUpdateProductPrice error:', err);
-        showToast(err.message || 'Could not update price.');
+        showToast(formatErrorMessage(err, 'Failed to update price.'));
       }
     }
 
@@ -2636,15 +2624,14 @@
           const hiddenIds = new Set(JSON.parse(localStorage.getItem('nt_hidden_starter_ids') || '[]'));
           hiddenIds.add(productId);
           localStorage.setItem('nt_hidden_starter_ids', JSON.stringify([...hiddenIds]));
+          applyLocalProductAdjustments();
+          renderProducts();
+          renderAdminProducts();
         }
-
-        applyLocalProductAdjustments();
-        renderProducts();
-        renderAdminProducts();
         showToast(`"${target.name}" removed.`);
       } catch (err) {
         console.error('adminDeleteProduct error:', err);
-        showToast(err.message || 'Delete failed.');
+        showToast(formatErrorMessage(err, 'Failed to delete item.'));
       }
     }
 
@@ -2655,8 +2642,12 @@
 
     async function saveAdminSettings(e) {
       e.preventDefault();
+      const errBox = document.getElementById('adminSettingsErrorMsg');
+      errBox.classList.add('hidden');
+
       if (!supabaseClient || !isCurrentUserAdmin()) {
-        showToast('Owner Admin access required.');
+        errBox.textContent = 'Owner Admin access required.';
+        errBox.classList.remove('hidden');
         return;
       }
 
@@ -2679,19 +2670,23 @@
 
         if (error) throw error;
         state.storeSettings = { upiId: nextUpi, merchantName: nextMerchant };
-        showToast('UPI Settings saved on store_settings (id = 1)!');
+        showToast('UPI settings updated!');
       } catch (err) {
         console.error('saveAdminSettings error:', err);
-        showToast(err.message || 'Could not save UPI settings.');
+        errBox.textContent = formatErrorMessage(err, 'Could not save UPI settings.');
+        errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Save UPI Settings';
       }
     }
 
+    // =====================================================================
     // 13. INITIALIZATION ON DOM READY
+    // =====================================================================
     window.addEventListener('DOMContentLoaded', async () => {
       renderCategoryTabs();
+      applyLocalProductAdjustments();
       renderProducts();
       updateCartUI();
       updateAuthUI();
@@ -2732,8 +2727,6 @@
           loadStoreSettingsFromSupabase(),
           loadProductsFromSupabase()
         ]);
-        applyLocalProductAdjustments();
-        renderProducts();
       }
     });
   </script>
