@@ -148,7 +148,7 @@
           Winter Warmth First, Everyday Staples Always.
         </h1>
         <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
-          Winter Jackets, Hoodies, Sweaters, and Thermals prioritized first for the cold season — plus crisp Shirts, T-Shirts, Pants, and Shoes for complete daily styling.
+          Winter Jackets, Hoodies, Sweaters, and Thermals prioritized first for the cold season — plus crisp Shirts, T-Shirts, Pants, Ethnic Wear, and Shoes for complete daily styling.
         </p>
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
           <a href="#catalogSection" class="px-5 py-3 rounded-2xl bg-stoneBg text-charcoal text-xs sm:text-sm font-semibold hover:bg-white transition">
@@ -244,7 +244,7 @@
       <div class="space-y-2">
         <h4 class="font-serif text-lg font-bold text-stoneBg">NORDIC THREADS</h4>
         <p class="text-stone-400 leading-relaxed">
-          Complete clothing store with seasonal winter priority (Jackets, Hoodies, Sweaters, Thermals) and daily wear (Shirts, T-Shirts, Pants).
+          Complete clothing store with seasonal winter priority (Jackets, Hoodies, Sweaters, Thermals) and daily wear (Shirts, T-Shirts, Pants, Ethnic Wear, Shoes).
         </p>
       </div>
       <div class="space-y-1.5">
@@ -758,7 +758,13 @@
     let supabaseClient = null;
     try {
       if (window.supabase && typeof window.supabase.createClient === 'function') {
-        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: false
+          }
+        });
       }
     } catch (err) {
       console.error('Supabase initialization error:', err);
@@ -784,7 +790,7 @@
       if (cat === 'Ethnic Wear' || /lehenga|kurti|saree|suit|dupatta|women|ladies/.test(text)) {
         return 'Women';
       }
-      if (/men|mens|shirt|t-shirt|tshirt|pant|trouser|chino/.test(text) && cat !== 'Sweaters' && cat !== 'Hoodies' && cat !== 'Jackets' && cat !== 'Thermals' && cat !== 'Shoes') {
+      if (/men|mens|shirt|t-shirt|tshirt|pant|trouser|chino/.test(text) && !['Sweaters', 'Hoodies', 'Jackets', 'Thermals', 'Shoes'].includes(cat)) {
         return 'Men';
       }
       return 'All';
@@ -826,16 +832,11 @@
       return h >>> 0;
     }
 
-    function buildReviewMetrics(seedKey, customReviews = null) {
+    function buildReviewMetrics(seedKey) {
       const hash = hashString(seedKey);
-      // Rating strictly between 4.0 and 4.9 (40 to 49 divided by 10)
       const ratingTenth = 40 + (hash % 10);
       const rating = (ratingTenth / 10).toFixed(1);
-
-      // Review count strictly between 70 and 100
       const reviewsCount = 70 + (hash % 31);
-
-      // 4 or 5 positive reviews for display
       const displayCount = 4 + (hash % 2);
       const positiveReviews = [];
       for (let i = 0; i < displayCount; i++) {
@@ -846,7 +847,6 @@
           comment: item.comment
         });
       }
-
       return { rating, reviewsCount, positiveReviews };
     }
 
@@ -1131,7 +1131,7 @@
 
         if (data && data.length > 0) {
           const dbMapped = data.map(row => {
-            const metrics = buildReviewMetrics(row.id || row.title, row.reviews);
+            const metrics = buildReviewMetrics(row.id || row.title);
             return {
               id: row.id,
               name: row.title,
@@ -1153,13 +1153,6 @@
                 : ['Quality fabric construction', 'Comfortable fit', 'Easy everyday care'],
               isDbItem: true
             };
-          });
-
-          const existingByName = new Map(PRODUCTS.filter(p => p.isDbItem).map(p => [p.name, p.gender]));
-          dbMapped.forEach(item => {
-            if (existingByName.has(item.name)) {
-              item.gender = existingByName.get(item.name);
-            }
           });
 
           PRODUCTS = [...dbMapped, ...FALLBACK_PRODUCTS];
@@ -1795,7 +1788,7 @@
       document.getElementById('wishlistModal').classList.add('hidden');
     }
 
-    // 10. CUSTOMER AUTHENTICATION (SUPABASE AUTH)
+    // 10. CUSTOMER AUTHENTICATION (REAL SUPABASE AUTH)
     let authMode = 'login';
 
     function openAuthModal(mode = 'login') {
@@ -1878,7 +1871,7 @@
             document.getElementById('authForm').reset();
             showToast(`Welcome, ${state.currentUser.name}!`);
           } else {
-            errBox.textContent = 'Account created! Please check your email to confirm or disable Confirm email in Supabase Auth.';
+            errBox.textContent = 'Account created! Please check your email to confirm your account.';
             errBox.classList.remove('hidden');
           }
         } else {
@@ -1893,7 +1886,7 @@
           showToast(`Signed in as ${state.currentUser.name}`);
         }
       } catch (err) {
-        errBox.textContent = err.message || 'Authentication error.';
+        errBox.textContent = (err && err.message) ? err.message : 'Authentication failed.';
         errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
@@ -2006,8 +1999,7 @@
 
       if (!pinInput || !statusMsg || !codRadio || !upiRadio) return true;
 
-      const rawPin = pinInput.value.trim();
-      const digitsOnly = rawPin.replace(/\D/g, '');
+      const digitsOnly = pinInput.value.trim().replace(/\D/g, '');
       const result = isCodAvailableForPin(digitsOnly);
 
       if (!result.checked) {
@@ -2034,71 +2026,6 @@
       codNote.textContent = 'COD not available in your area';
       togglePaymentBox();
       return false;
-    }
-
-    function syncCodAvailabilityByPin() {
-      const pinInput = document.getElementById('chkPin');
-      const statusMsg = document.getElementById('codPinStatusMsg');
-      const codRadio = document.getElementById('payCodRadio');
-      const upiRadio = document.getElementById('payUpiRadio');
-      const codLabel = document.getElementById('codOptionLabel');
-      const codLockTag = document.getElementById('codLockTag');
-      const codNote = document.getElementById('codEligibilityNote');
-
-      if (!pinInput || !statusMsg || !codRadio || !upiRadio) return true;
-
-      const rawPin = pinInput.value.trim();
-      const digitsOnly = rawPin.replace(/\D/g, '');
-      const result = isCodAvailableForPin(digitsOnly);
-
-      if (!digitsOnly) {
-        statusMsg.classList.add('hidden');
-        statusMsg.textContent = '';
-        codRadio.disabled = false;
-        codLabel.classList.remove('opacity-50', 'cursor-not-allowed');
-        codLockTag.textContent = 'Available';
-        codLockTag.className = 'text-[10px] text-emerald-700 font-medium block';
-        codNote.textContent = 'COD available (enter PIN to verify area)';
-        return true;
-      }
-
-      if (!result.checked) {
-        statusMsg.classList.remove('hidden');
-        statusMsg.textContent = 'Enter a 6-digit PIN code to check COD availability in your area.';
-        statusMsg.className = 'text-[11px] mt-1 font-medium text-stone-500';
-        codRadio.disabled = false;
-        codLabel.classList.remove('opacity-50', 'cursor-not-allowed');
-        codLockTag.textContent = 'Available';
-        codLockTag.className = 'text-[10px] text-emerald-700 font-medium block';
-        codNote.textContent = 'Checking PIN code...';
-        return true;
-      }
-
-      if (!result.available) {
-        statusMsg.classList.remove('hidden');
-        statusMsg.textContent = `COD not available in your area (PIN ${result.pin}). Please choose UPI QR Scan.`;
-        statusMsg.className = 'text-[11px] mt-1 font-semibold text-red-600';
-        if (codRadio.checked) {
-          upiRadio.checked = true;
-        }
-        codRadio.disabled = true;
-        codLabel.classList.add('opacity-50', 'cursor-not-allowed');
-        codLockTag.textContent = 'Not available';
-        codLockTag.className = 'text-[10px] text-red-600 font-semibold block';
-        codNote.textContent = `COD not available for PIN ${result.pin}`;
-        togglePaymentBox();
-        return false;
-      }
-
-      statusMsg.classList.remove('hidden');
-      statusMsg.textContent = `✓ Cash on Delivery available for PIN ${result.pin}.`;
-      statusMsg.className = 'text-[11px] mt-1 font-semibold text-emerald-700';
-      codRadio.disabled = false;
-      codLabel.classList.remove('opacity-50', 'cursor-not-allowed');
-      codLockTag.textContent = 'Available';
-      codLockTag.className = 'text-[10px] text-emerald-700 font-semibold block';
-      codNote.textContent = `COD available for PIN ${result.pin}`;
-      return true;
     }
 
     function handlePinCodeInput(val) {
@@ -2295,7 +2222,7 @@
       const btn = document.getElementById('adminUnlockBtn');
 
       if (!supabaseClient) {
-        errBox.textContent = 'Supabase connection unavailable.';
+        errBox.textContent = 'Supabase client unavailable.';
         errBox.classList.remove('hidden');
         return;
       }
@@ -2305,14 +2232,13 @@
       btn.textContent = 'Verifying Admin...';
 
       try {
-        if (supabaseClient.auth.signOut) {
-          await supabaseClient.auth.signOut();
-        }
         const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
         if (error) throw error;
 
         if (!data.user || data.user.id !== ADMIN_UID) {
-          await supabaseClient.auth.signOut();
+          try {
+            await supabaseClient.auth.signOut();
+          } catch (_outErr) {}
           state.currentUser = null;
           state.orders = [];
           updateAuthUI();
@@ -2327,7 +2253,7 @@
         await openAdminModal();
         showToast('Owner Admin Dashboard Unlocked!');
       } catch (err) {
-        errBox.textContent = err.message || 'Invalid admin login.';
+        errBox.textContent = (err && err.message) ? err.message : 'Invalid admin login.';
         errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
@@ -2512,9 +2438,9 @@
 
       try {
         const title = document.getElementById('admProdName').value.trim();
-      const category = document.getElementById('admProdCat').value;
-      const gender = (document.getElementById('admProdGender') && document.getElementById('admProdGender').value) || 'All';
-      const price = parseInt(document.getElementById('admProdPrice').value, 10);
+        const category = document.getElementById('admProdCat').value;
+        const gender = (document.getElementById('admProdGender') && document.getElementById('admProdGender').value) || 'All';
+        const price = parseInt(document.getElementById('admProdPrice').value, 10);
         const compareAt = parseInt(document.getElementById('admProdMrp').value, 10);
         const badge = document.getElementById('admProdBadge').value;
         const sizes = document.getElementById('admProdSizes').value
@@ -2806,6 +2732,8 @@
           loadStoreSettingsFromSupabase(),
           loadProductsFromSupabase()
         ]);
+        applyLocalProductAdjustments();
+        renderProducts();
       }
     });
   </script>
